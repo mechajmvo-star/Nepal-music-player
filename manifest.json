@@ -1,11 +1,14 @@
-{
-  "name": "SoundWave Music Player",
-  "short_name": "SoundWave",
-  "start_url": "./",
-  "scope": "./",
-  "display": "standalone",
-  "background_color": "#10101c",
-  "theme_color": "#10101c",
-  "description": "SoundWave Online Music Player",
-  "icons": []
-}
+"icons": [
+  {
+    "src": "./soundwave-nepal-icon-192.png",
+    "sizes": "192x192",
+    "type": "image/png",
+    "purpose": "any"
+  },
+  {
+    "src": "./soundwave-nepal-icon-512.png",
+    "sizes": "512x512",
+    "type": "image/png",
+    "purpose": "any"
+  }
+]

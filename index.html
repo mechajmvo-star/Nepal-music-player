@@ -155,7 +155,7 @@ button.row{color:inherit}
     <svg class="flag" viewBox="0 0 100 124" role="img" aria-label="Nepal flag"><use href="#np"/></svg>
     <div style="margin-left:auto;display:flex;gap:8px;align-items:center">
       <button class="ibtn glass rip" data-act="toast" data-msg="No new notifications" aria-label="Notifications"><span class="ico" data-ico="bell"></span></button>
-      <button class="av rip" data-tab="profile" aria-label="Profile">S</button><svg class="flag" style="width:26px;height:33px" viewBox="0 0 100 124" aria-label="Nepal flag"><use href="#np"/></svg>
+      <button class="av rip" data-tab="profile" aria-label="Profile">S</button>
     </div>
   </header>
 
@@ -189,13 +189,7 @@ button.row{color:inherit}
       <div class="made" id="made"></div>
     </section>
 
-    <section class="view pad" data-view="search">
-<h1 class="disp" style="font-size:26px;margin-top:6px">Search Music</h1>
-<p class="eyebrow">Search online audio or play music from your phone</p>
-<form id="musicSearch" style="display:flex;gap:8px;margin:14px 0"><input id="searchInput" type="search" placeholder="Search songs, artists..." style="min-width:0;flex:1;padding:13px;border-radius:16px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.12);color:white;font:inherit"><button class="pill" type="submit">Search</button></form>
-<div class="sec"><h3>Online results</h3><span class="link" id="searchStatus">Search to begin</span></div><div class="list" id="searchResults"></div>
-<div class="sec"><h3>Play from your phone</h3></div><label class="row glass rip"><span class="round">＋</span><span class="meta"><b>Choose audio files</b><span>MP3, M4A, WAV and more</span></span><input id="localAudio" type="file" accept="audio/*" multiple hidden></label>
-</section><section class="view pad" data-view="library">
+    <section class="view pad" data-view="library">
       <h1 class="disp" style="font-size:26px;margin-top:6px">Your Library</h1>
       <div class="list" style="margin-top:14px">
         <button class="row glass rip" data-act="toast" data-msg="Opened Himalaya Mix"><div class="cov" style="--c1:#5fe6ff;--c2:#7c5cff;--c3:#0d1c4f"></div><div class="meta"><b>Himalaya Mix</b><span>24 songs</span></div><span class="ico" data-ico="chevR"></span></button>
@@ -232,7 +226,7 @@ button.row{color:inherit}
     <nav class="tabs glass">
       <button class="tab on rip" data-tab="home"><span class="ico" data-ico="home"></span>Home</button>
       <button class="tab rip" data-tab="explore"><span class="ico" data-ico="explore"></span>Explore</button>
-      <button class="tab rip" data-tab="library"><span class="ico" data-ico="library"></span>Library</button><button class="tab rip" data-tab="search"><span class="ico" data-ico="search"></span>Search</button>
+      <button class="tab rip" data-tab="library"><span class="ico" data-ico="library"></span>Library</button>
       <button class="tab rip" data-tab="profile"><span class="ico" data-ico="user"></span>Profile</button>
     </nav>
   </div>
@@ -283,7 +277,7 @@ button.row{color:inherit}
     <div class="list" id="upn"></div>
   </div>
 
-  <audio id="audio" preload="none"></audio><div class="toast" id="toast"></div>
+  <div class="toast" id="toast"></div>
 </div>
 
 <script>
@@ -366,12 +360,14 @@ function paint(dir=0){
   drawProgress();
 }
 
-const audio=$('#audio');
-function setTrack(i,play,dir=0){cur=i;pos=0;audio.pause();audio.src=T[cur].src||'';paint(dir);if(play&&audio.src){audio.play().catch(()=>toast('Audio could not play. Try another song.'));}else{playing=false;paint(0);if(play)toast('Search for music or add a song from your phone.');}}
-function next(dir=1){const n=shuf?Math.floor(Math.random()*T.length):(cur+1)%T.length;setTrack(n,playing,dir);}
-function prev(){if(audio.currentTime>3){audio.currentTime=0;return;}setTrack((cur-1+T.length)%T.length,playing,-1);}
-function toggle(){if(!audio.src){toast('Search online music or add a song from your phone.');return;}if(audio.paused)audio.play().catch(()=>toast('Playback failed.'));else audio.pause();}
-function openNow(o){$('#now').classList.toggle('open',o);}
+function setTrack(i,play,dir=0){ cur=i; pos=0; if(play) playing=true; paint(dir); }
+function next(dir=1){
+  const n=shuf?Math.floor(Math.random()*T.length):(cur+1)%T.length;
+  setTrack(n,playing,dir);
+}
+function prev(){ setTrack((cur-1+T.length)%T.length,playing,-1); }
+function toggle(){ playing=!playing; paint(0); }
+function openNow(o){ $('#now').classList.toggle('open',o); }
 
 function showView(v){
   $$('.view').forEach(s=>s.classList.toggle('on',s.dataset.view===v));
@@ -467,18 +463,19 @@ const bar=$('#bar'); let scrub=false;
 const seek=e=>{
   const r=bar.getBoundingClientRect();
   const p=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));
-  pos=p*(Number.isFinite(audio.duration)?audio.duration:T[cur].d);if(Number.isFinite(audio.duration))audio.currentTime=pos;drawProgress();
+  pos=p*T[cur].d; drawProgress();
 };
 bar.addEventListener('pointerdown',e=>{ scrub=true; bar.setPointerCapture(e.pointerId); seek(e); });
 bar.addEventListener('pointermove',e=>{ if(scrub) seek(e); });
 bar.addEventListener('pointerup',()=>{ scrub=false; });
 bar.addEventListener('pointercancel',()=>{ scrub=false; });
 
-audio.addEventListener('timeupdate',()=>{pos=audio.currentTime||0;if(Number.isFinite(audio.duration)){T[cur].d=audio.duration;$('#td').textContent=fmt(audio.duration);}drawProgress();});
-audio.addEventListener('ended',()=>{if(rep){audio.currentTime=0;audio.play();}else next(1);});
-audio.addEventListener('play',()=>{playing=true;paint(0);});
-audio.addEventListener('pause',()=>{playing=false;paint(0);});
-audio.addEventListener('error',()=>{playing=false;paint(0);toast('Audio unavailable. Try another result.');});
+setInterval(()=>{
+  if(!playing) return;
+  pos+=.25;
+  if(pos>=T[cur].d){ next(1); return; }
+  drawProgress();
+},250);
 
 $('#spec').innerHTML=Array.from({length:24},(_,k)=>
   `<i style="animation-duration:${(.45+(k*37%11)/20).toFixed(2)}s;animation-delay:-${((k*13)%9)/10}s"></i>`).join('');
@@ -487,27 +484,6 @@ $('#chips').innerHTML=['Pop','Lo-Fi','Rock','Hip Hop','Classical','Nepali Folk']
   .map((g,k)=>`<button class="chip rip ${k?'':'on'}" data-chip="${g}">${g}</button>`).join('');
 
 $$('[data-ico]').forEach(el=>{ el.innerHTML=ICON(P[el.dataset.ico]); });
-
-
-async function searchOnline(q){
- const status=$('#searchStatus'),box=$('#searchResults');status.textContent='Searching…';box.innerHTML='';
- try{
-  const url='https://archive.org/advancedsearch.php?q='+encodeURIComponent('('+q+') AND mediatype:audio')+'&fl[]=identifier&fl[]=title&fl[]=creator&rows=10&output=json';
-  const response=await fetch(url);if(!response.ok)throw Error();const data=await response.json();
-  const docs=data.response?.docs||[];
-  const found=await Promise.all(docs.map(async d=>{try{
-   const r=await fetch('https://archive.org/metadata/'+encodeURIComponent(d.identifier)+'/files');const m=await r.json();
-   const f=(m.result||m.files||[]).find(x=>/\.(mp3|ogg|m4a|flac|wav)$/i.test(x.name||''));if(!f)return null;
-   return {t:d.title||d.identifier,a:Array.isArray(d.creator)?d.creator[0]:(d.creator||'Internet Archive'),d:180,src:'https://archive.org/download/'+encodeURIComponent(d.identifier)+'/'+f.name.split('/').map(encodeURIComponent).join('/'),c:['#7c5cff','#ff5fa2','#1d2073']};
-  }catch(e){return null;}}));
-  window.onlineResults=found.filter(Boolean);status.textContent=window.onlineResults.length?window.onlineResults.length+' playable results':'No playable results found';
-  box.innerHTML=window.onlineResults.map((t,i)=>`<button class="row glass rip" data-online="${i}"><div class="cov"></div><span class="meta"><b></b><span>Internet Archive</span></span><span class="round">▶</span></button>`).join('');
-  [...box.querySelectorAll('[data-online]')].forEach((b,i)=>b.querySelector('b').textContent=window.onlineResults[i].t);
- }catch(e){status.textContent='Search failed. Check internet and retry.';}
-}
-$('#musicSearch').addEventListener('submit',e=>{e.preventDefault();let q=$('#searchInput').value.trim();if(q)searchOnline(q);});
-document.addEventListener('click',e=>{let b=e.target.closest('[data-online]');if(!b)return;let t=window.onlineResults?.[+b.dataset.online];if(t){T.push(t);setTrack(T.length-1,true);openNow(true);}});
-$('#localAudio').addEventListener('change',e=>{[...e.target.files].filter(f=>f.type.startsWith('audio/')).forEach(f=>{let t={t:f.name.replace(/\.[^.]+$/,''),a:'On this device',d:180,src:URL.createObjectURL(f),c:['#5fe6ff','#7c5cff','#0d1c4f']};T.push(t);let i=T.length-1;let b=document.createElement('button');b.className='row glass rip';b.innerHTML='<div class="cov"></div><span class="meta"><b></b><span>On this device</span></span><span class="round">▶</span>';b.querySelector('b').textContent=t.t;b.onclick=()=>{setTrack(i,true);openNow(true);};$('#searchResults').appendChild(b);});toast('Audio added from your phone');});
 
 paint(0);
 showView('home');

@@ -10,6 +10,10 @@ button,input{font:inherit}button{border:0;color:inherit;cursor:pointer}.app{max-
 header{height:66px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:8;background:#11143ce8;backdrop-filter:blur(18px);margin:0 -17px;padding:0 18px;border-bottom:1px solid #ffffff16}
 .brand{display:flex;align-items:center;gap:9px;font-weight:850;letter-spacing:.2px}.brandIcon{width:34px;height:34px;border-radius:12px;background:linear-gradient(135deg,#ff77df,#8165ff 55%,#43caff);display:grid;place-items:center;font-size:19px;box-shadow:0 5px 20px #8a68ff66}.brand small{display:block;font-size:9px;letter-spacing:2px;color:#c3b6ff;font-weight:650;margin-top:1px}
 .round{width:39px;height:39px;border-radius:50%;background:#ffffff18;border:1px solid #ffffff22;font-size:18px;backdrop-filter:blur(10px)}
+
+.flagBtn{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#ffffff18;border:1px solid #ffffff30;backdrop-filter:blur(12px);box-shadow:0 5px 18px #05071c44;padding:5px}
+.flagBtn svg{width:27px;height:36px;display:block;filter:drop-shadow(0 2px 3px #0008)}
+
 .page{display:none;padding-top:17px}.page.active{display:block}.greeting{font-size:13px;color:#c4c5e9}.title{font-size:25px;font-weight:850;letter-spacing:-.7px;margin:4px 0 15px}
 .searchbox{display:flex;gap:8px;align-items:center;background:#ffffff16;border:1px solid #ffffff22;border-radius:15px;padding:0 13px;height:47px;margin:14px 0 17px;backdrop-filter:blur(12px)}.searchbox input{background:none;border:0;outline:0;color:white;min-width:0;flex:1}.searchbox input::placeholder{color:#c1c3e0}.searchbox button{background:none;font-size:19px}
 .hero{height:205px;border-radius:24px;position:relative;overflow:hidden;padding:20px;background:linear-gradient(115deg,#5e4bd1,#a64ac9 52%,#f071bb);box-shadow:0 15px 35px #080b2b80;margin:7px 0 22px}
@@ -26,13 +30,43 @@ header{height:66px;display:flex;align-items:center;justify-content:space-between
 .fullPlayer{position:fixed;inset:0;z-index:20;background:radial-gradient(ellipse at 50% 15%,#7252c9,#222b78 48%,#090d2b 90%);display:none;flex-direction:column;align-items:center;padding:calc(18px + env(safe-area-inset-top)) 25px 25px;overflow:auto}.fullPlayer.open{display:flex}.playerTop{width:100%;display:flex;justify-content:space-between;align-items:center;color:#eeeaff;font-size:12px}.bigArt{width:min(78vw,340px);aspect-ratio:1;margin:36px auto 24px;border-radius:27px;display:grid;place-items:center;font-size:100px;background:linear-gradient(135deg,#f081d6,#695ce2,#45bce9);box-shadow:0 22px 55px #05082299;overflow:hidden;border:1px solid #ffffff40}.songMeta{text-align:center;width:100%}.songMeta h2{font-size:22px;margin:0 0 5px}.songMeta p{color:#d1c8f5;font-size:12px;margin:0}.playerProgress{width:100%;display:flex;gap:9px;align-items:center;margin:26px 0 16px;font-size:10px;color:#d9d5f5}.playerProgress input{flex:1;accent-color:#ff9ce8}.bigControls{display:flex;align-items:center;justify-content:center;gap:25px}.bigControls button{background:none;font-size:23px}.bigControls .mainPlay{width:63px;height:63px;border-radius:50%;background:#fff;color:#50388c;font-size:24px;box-shadow:0 8px 24px #090d2b77}.playerExtras{display:flex;justify-content:space-around;width:100%;margin-top:28px}.playerExtras button{background:none;color:#f5dafa;font-size:17px}
 .empty{padding:22px;text-align:center;color:#c2c4e3;font-size:12px;border:1px dashed #ffffff35;border-radius:16px;line-height:1.5}
 @media(min-width:520px){body{padding-top:12px}.app{border-left:1px solid #ffffff0c;border-right:1px solid #ffffff0c}.bottomNav{bottom:0}}
+
+/* SOUNDWAVE premium visual refresh */
+:root{--bg:#080b24;--panel:#171d50;--purple:#9b69ff;--pink:#ef6bd5;--blue:#4f8dff}
+body{background:radial-gradient(ellipse at 12% 8%,#6245bd 0,transparent 38%),radial-gradient(ellipse at 90% 46%,#174f91 0,transparent 42%),linear-gradient(160deg,#080a20,#111447 58%,#070a22)}
+.app{max-width:520px;padding-left:18px;padding-right:18px}
+header{height:76px;margin:0 -18px;padding:0 20px;background:rgba(10,13,43,.78);border-bottom:1px solid #ffffff20}
+.brandIcon{width:42px;height:42px;border-radius:15px;font-size:23px}
+.brand{font-size:17px;letter-spacing:.4px}.brand small{font-size:9px;letter-spacing:2.5px}
+.page{padding-top:23px}.greeting{font-size:14px;color:#d0c9f8}.title{font-size:30px;margin:5px 0 17px}
+.searchbox{height:54px;border-radius:18px;background:#ffffff19;border-color:#ffffff30;box-shadow:0 10px 30px #05071c30}
+.hero{height:245px;border-radius:26px;padding:22px;margin:10px 0 26px;background:linear-gradient(90deg,rgba(19,17,65,.94),rgba(35,26,91,.64) 48%,rgba(19,17,65,.12)),url('https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=1000&q=85') center/cover;box-shadow:0 18px 42px #05071c99;border:1px solid #ffffff2b}
+.hero:before{content:none}.hero:after{content:none}.hero .tag{font-size:10px;letter-spacing:2px;color:#f2caff}.hero h2{font-size:31px;max-width:220px;margin:16px 0 8px;text-shadow:0 3px 18px #080820}.hero p{font-size:12px;max-width:190px}.hero button{padding:11px 17px;border-radius:22px;font-size:12px}
+.sectionHead{margin:24px 0 13px}.sectionHead h3{font-size:18px;font-weight:800}.sectionHead button{font-size:12px}
+.tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}.tile{padding:8px;border-radius:19px;background:linear-gradient(145deg,#ffffff22,#ffffff0a);border-color:#ffffff25;box-shadow:0 8px 22px #03061b55}.art{border-radius:14px;background-size:cover;background-position:center;position:relative}.art:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,#07091d66)}.tiles .tile:nth-child(1) .art{background-image:url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=500&q=80')}.tiles .tile:nth-child(2) .art{background-image:url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=500&q=80')}.tiles .tile:nth-child(3) .art{background-image:url('https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=500&q=80')}
+.tile b{font-size:12px;margin:9px 0 4px}.tile small{font-size:10px}
+.tracklist{gap:9px}.track{padding:9px;border-radius:17px;background:linear-gradient(110deg,#ffffff1b,#ffffff08);border:1px solid #ffffff20;box-shadow:0 7px 20px #03061b35}.miniArt{width:54px;height:54px;border-radius:14px}.trackInfo b{font-size:13px}.trackInfo small{font-size:10px}.track button{width:37px;height:37px;background:#ffffff1c}.track button.play{background:linear-gradient(135deg,#a46bff,#ed6fd3)}
+.glassCard{border-radius:22px;background:linear-gradient(145deg,#ffffff20,#ffffff09);border-color:#ffffff25;box-shadow:0 12px 28px #03061b44}
+.bottomNav{background:rgba(10,13,43,.91);border-top:1px solid #ffffff24;padding-top:11px;box-shadow:0 -8px 28px #05071c55}.navItem{font-size:10px;gap:4px}.navItem span{font-size:21px}.navItem.active{color:#ff9de8}
+.miniPlayer{bottom:72px;border-radius:18px;padding:9px 12px;background:linear-gradient(110deg,rgba(58,55,145,.97),rgba(130,55,151,.97));border:1px solid #ffffff3d}
+.fullPlayer{background:radial-gradient(ellipse at 50% 20%,#8b5be0,#29327e 52%,#080b24 100%)}.bigArt{width:min(78vw,350px);border-radius:30px;box-shadow:0 25px 65px #05071caa}.bigControls .mainPlay{background:linear-gradient(135deg,#fff,#f4dfff);color:#583e9b}
+.chip{border-radius:16px;padding:11px 15px}.chip.active{box-shadow:0 6px 18px #bd65ff55}
+@media(max-width:380px){.hero{height:225px}.hero h2{font-size:27px}.title{font-size:27px}}
+
 </style></head><body>
 <div class="app">
-<header><div class="brand"><div class="brandIcon">♫</div><div>SOUNDWAVE<small>NEPALI BHAI MUSIC</small></div></div><button class="round" id="profileBtn">◉</button></header>
+<header><div class="brand"><div class="brandIcon">♫</div><div>SOUNDWAVE<small>NEPALI BHAI MUSIC</small></div></div><button class="flagBtn" id="profileBtn" aria-label="Nepal" title="Nepal">
+<svg viewBox="0 0 32 42" role="img" aria-label="Nepal flag">
+<path d="M2 2 H29 L14 17 H29 L14 40 H2 Z" fill="#DC143C" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="9" cy="12" r="3.2" fill="#fff"/>
+<path d="M5.8 11.8c1.4 1.5 3.8 1.8 5.5.6-1 2.7-4.3 3.1-5.5-.6Z" fill="#DC143C"/>
+<circle cx="9" cy="29" r="3.2" fill="#fff"/>
+<path d="M9 24.8l.9 2.4 2.4.1-1.9 1.5.7 2.4-2.1-1.4-2.1 1.4.7-2.4-1.9-1.5 2.4-.1Z" fill="#fff"/>
+</svg></button></header>
 <section class="page active" id="homePage">
 <div class="greeting">Good evening ✨</div><div class="title">Feel the music.</div>
 <div class="searchbox"><span>⌕</span><input id="homeSearch" placeholder="Search songs, artists..."><button id="goSearch">➜</button></div>
-<div class="hero"><div class="tag">YOUR DAILY MIX</div><h2>Good Vibes<br>Only</h2><p>Curated music for your best moments.</p><button id="mixPlay">▶ Play Now</button></div>
+<div class="hero"><div class="tag">SOUNDWAVE • YOUR DAILY MIX</div><h2>Good Vibes<br>Only</h2><p>Feel every beat. Discover music made for your moments.</p><button id="mixPlay">▶ Play Now</button></div>
 <div class="sectionHead"><h3>Recently Played</h3><button data-goto="libraryPage">See all</button></div><div class="tiles" id="recentTiles"><div class="tile"><div class="art">🌴</div><b>Chill Mix</b><small>Relaxing sounds</small></div><div class="tile"><div class="art">🌌</div><b>Lo-Fi Beats</b><small>Focus & relax</small></div><div class="tile"><div class="art">⭐</div><b>Top Hits</b><small>Popular music</small></div></div>
 <div class="sectionHead"><h3>Recommended for you</h3><button data-goto="explorePage">Explore</button></div><div class="tracklist" id="homeTracks"><div class="empty">Search for music online or add songs from your phone to get started.</div></div>
 </section>

@@ -1,14 +1,32 @@
-"icons": [
-  {
-    "src": "./soundwave-nepal-icon-192.png",
-    "sizes": "192x192",
-    "type": "image/png",
-    "purpose": "any"
-  },
-  {
-    "src": "./soundwave-nepal-icon-512.png",
-    "sizes": "512x512",
-    "type": "image/png",
-    "purpose": "any"
-  }
-]
+
+{
+  "id": "./",
+  "name": "SoundWave Music Player",
+  "short_name": "SoundWave",
+  "description": "SoundWave Music Player - Listen to Nepali and international music online and play music from your phone.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#10101c",
+  "theme_color": "#10101c",
+  "categories": [
+    "music",
+    "entertainment"
+  ],
+  "lang": "en",
+  "icons": [
+    {
+      "src": "./soundwave-nepal-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./soundwave-nepal-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

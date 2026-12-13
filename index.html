@@ -1,128 +1,516 @@
-<!DOCTYPE html>
-<html lang="en"><head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#171a55"><meta name="description" content="Nepali Bhai Music - online and offline music player">
-<title>Nepali Bhai Music</title><link rel="manifest" href="manifest.json">
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>SoundWave Music Player</title>
+<meta name="claude:search" content="Glass-style music player app mockup with a home feed, explore genres, library and profile tabs, and a now playing screen with swipe to change track, draggable progress, double tap to like, and a small Nepal flag.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap">
 <style>
-:root{--bg:#090d2b;--panel:#171d50;--panel2:#252b68;--purple:#a76cff;--pink:#f06bdc;--blue:#4f8dff;--cyan:#62e8ff;--white:#f8f7ff;--muted:#b7b9df}
-*{box-sizing:border-box}body{margin:0;color:var(--white);font-family:Inter,system-ui,Arial,sans-serif;background:radial-gradient(ellipse at 20% 0%,#332b8b 0,transparent 42%),radial-gradient(ellipse at 100% 40%,#1c3b86 0,transparent 36%),linear-gradient(145deg,#080b26,#111544 55%,#090d2c);min-height:100vh;padding-bottom:105px}
-button,input{font:inherit}button{border:0;color:inherit;cursor:pointer}.app{max-width:520px;margin:auto;min-height:100vh;position:relative;padding:0 17px 20px}
-header{height:66px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:8;background:#11143ce8;backdrop-filter:blur(18px);margin:0 -17px;padding:0 18px;border-bottom:1px solid #ffffff16}
-.brand{display:flex;align-items:center;gap:9px;font-weight:850;letter-spacing:.2px}.brandIcon{width:34px;height:34px;border-radius:12px;background:linear-gradient(135deg,#ff77df,#8165ff 55%,#43caff);display:grid;place-items:center;font-size:19px;box-shadow:0 5px 20px #8a68ff66}.brand small{display:block;font-size:9px;letter-spacing:2px;color:#c3b6ff;font-weight:650;margin-top:1px}
-.round{width:39px;height:39px;border-radius:50%;background:#ffffff18;border:1px solid #ffffff22;font-size:18px;backdrop-filter:blur(10px)}
+:root{--bg:#0a0d2e;--bg2:#1d2073;--fg:#fff;--muted:rgba(255,255,255,.62);--a:#a771ff;--b:#ff5fa2;--c:#5fe6ff;--ease:cubic-bezier(.2,.8,.2,1);color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(120% 80% at 50% 0%,var(--bg2),var(--bg) 70%);background-color:var(--bg);color:var(--fg);font:14px/1.4 Inter,system-ui,-apple-system,sans-serif;overflow:hidden}
+h1,h2,h3,.disp{font-family:"Space Grotesk",Inter,system-ui,sans-serif;letter-spacing:-.01em;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+button:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+.pad{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.orb{position:fixed;border-radius:50%;filter:blur(64px);opacity:.5;pointer-events:none;z-index:0;animation:drift 16s ease-in-out infinite alternate}
+.o1{width:260px;height:260px;background:var(--a);left:-90px;top:-70px}
+.o2{width:240px;height:240px;background:var(--b);right:-90px;top:32%;animation-duration:19s}
+.o3{width:280px;height:280px;background:var(--c);left:10%;bottom:-130px;animation-duration:22s}
+@keyframes drift{to{transform:translate(40px,-30px) scale(1.12)}}
+.app{position:relative;z-index:1;width:min(100%,400px);height:100%;margin:0 auto;display:flex;flex-direction:column;overflow:hidden}
+.glass{background:linear-gradient(160deg,rgba(255,255,255,.2),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.18);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 14px 40px rgba(5,5,30,.4);border-radius:22px}
+.rip{position:relative;overflow:hidden;transition:transform .35s var(--ease),filter .35s}
+.rip:active{transform:scale(.965)}
+.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.35);transform:scale(0);pointer-events:none;animation:rp .6s var(--ease) forwards}
+@keyframes rp{to{transform:scale(1);opacity:0}}
+.top{display:flex;align-items:center;gap:10px;padding-top:14px;padding-bottom:6px}
+.logo{display:flex;align-items:flex-end;gap:2px;height:20px}
+.logo i{width:3px;border-radius:3px;height:10px;background:linear-gradient(var(--c),var(--a));animation:eq 1.2s ease-in-out infinite alternate}
+.logo i:nth-child(2){height:18px;animation-delay:-.4s}.logo i:nth-child(3){height:13px;animation-delay:-.8s}.logo i:nth-child(4){height:8px;animation-delay:-.2s}
+@keyframes eq{to{transform:scaleY(.35)}}
+.brand{font:700 17px "Space Grotesk",Inter,sans-serif}
+.brand small{display:block;font:500 10px Inter,sans-serif;color:var(--muted);letter-spacing:.02em}
+.flag{width:22px;height:28px;flex:none;filter:drop-shadow(0 3px 6px rgba(0,0,0,.45));animation:flutter 3.2s ease-in-out infinite;transform-origin:left center}
+@keyframes flutter{50%{transform:skewY(-4deg) scaleX(.96)}}
+.ibtn{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none}
+.av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--a),var(--b));display:grid;place-items:center;font:700 15px "Space Grotesk",sans-serif}
+.ic{width:20px;height:20px;flex:none}
+.ico{display:grid;place-items:center}
+.views{position:relative;flex:1;min-height:0}
+.view{position:absolute;inset:0;overflow-y:auto;scrollbar-width:none;padding-top:6px;padding-bottom:24px;opacity:0;transform:translateY(14px) scale(.99);pointer-events:none;transition:opacity .45s,transform .6s var(--ease)}
+.view::-webkit-scrollbar{display:none}
+.view.on{opacity:1;transform:none;pointer-events:auto}
+.eyebrow{color:var(--muted);font-size:12px;margin:0 0 4px}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:22px 0 10px}
+.sec h3{font-size:17px;font-weight:700}
+.link{color:var(--muted);font-size:12px}
+.cov{position:relative;border-radius:18px;overflow:hidden;background:linear-gradient(150deg,var(--c3,#222),#0a0d2e);isolation:isolate}
+.cov::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 28% 30%,var(--c1,#fff),transparent 55%),radial-gradient(circle at 76% 80%,var(--c2,#fff),transparent 58%);z-index:-1}
+.cov::after{content:"";position:absolute;left:50%;top:50%;width:44%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.9),rgba(255,255,255,0) 62%);opacity:.5;z-index:-1}
+.banner{height:190px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;margin-top:14px}
+.banner h2{font-size:28px;line-height:1.05;font-weight:700;max-width:190px;position:relative;z-index:1}
+.banner p{margin:6px 0 0;color:var(--muted);max-width:170px;font-size:13px;position:relative;z-index:1}
+.banner .cov{position:absolute;right:14px;top:14px;bottom:14px;width:46%;border-radius:22px}
+.pill{position:relative;z-index:1;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.92);color:#1d2073;font-weight:700;font-size:13px;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.pill .ic{width:16px;height:16px}
+.recent{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.rc{padding:8px;text-align:left;min-width:0;display:grid}
+.rc .cov{height:92px;border-radius:14px;margin-bottom:8px}
+.rc b{font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rc span{color:var(--muted);font-size:11px}
+.list{display:grid;gap:10px}
+.row{display:flex;align-items:center;gap:12px;padding:10px;border-radius:20px;width:100%;text-align:left;min-width:0}
+.row .cov{width:52px;height:52px;flex:none;border-radius:14px}
+.meta{flex:1;min-width:0;display:grid;gap:2px}
+.meta b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta span{color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.round{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.16);flex:none}
+.round .ic{width:16px;height:16px}
+.eqs{display:flex;gap:2px;align-items:flex-end;height:14px;margin-right:4px;flex:none}
+.eqs i{width:2.5px;height:100%;background:var(--b);border-radius:2px;animation:eq .8s ease-in-out infinite alternate}
+.eqs i:nth-child(2){animation-delay:-.3s}.eqs i:nth-child(3){animation-delay:-.6s}
+.eqs:not(.on) i{animation:none;transform:scaleY(.35)}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:4px 0}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:9px 14px;border-radius:999px;font-size:12.5px;font-weight:600;color:var(--muted);background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14)}
+.chip.on{color:#fff;background:linear-gradient(135deg,var(--a),var(--b));border-color:transparent;box-shadow:0 8px 20px rgba(167,113,255,.45)}
+.made{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.made button{height:150px;padding:12px;display:flex;flex-direction:column;justify-content:flex-end;text-align:left;border-radius:20px;overflow:hidden}
+.made .cov{position:absolute;inset:0;border-radius:0}
+.made .tx{position:relative;z-index:1;font-weight:700;font-size:13px;text-shadow:0 2px 8px rgba(0,0,0,.4)}
+button.row{color:inherit}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.stats div{padding:14px 8px;text-align:center;border-radius:20px}
+.stats b{display:block;font:700 19px "Space Grotesk",sans-serif;font-variant-numeric:tabular-nums}
+.stats span{color:var(--muted);font-size:11px}
+.dock{padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px));padding-bottom:6px}
+.mini{position:relative;display:flex;align-items:center;gap:12px;padding:8px 10px 10px 8px;margin-bottom:8px;cursor:pointer}
+.mini .cov{width:42px;height:42px;border-radius:13px;flex:none}
+.mbar{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(255,255,255,.15)}
+.mbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--c),var(--b))}
+.tabs{display:flex;justify-content:space-around;padding:6px;border-radius:26px}
+.tab{flex:1;display:grid;justify-items:center;gap:3px;padding:8px 0 7px;border-radius:20px;font-size:10.5px;font-weight:600;color:var(--muted);transition:color .3s,transform .3s var(--ease),background .3s}
+.tab .ic{width:22px;height:22px;transition:transform .4s var(--ease)}
+.tab.on{color:#fff;background:rgba(255,255,255,.12)}
+.tab.on .ic{transform:translateY(-2px) scale(1.08)}
+.now{position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;padding-top:10px;padding-bottom:18px;background:linear-gradient(180deg,rgba(45,45,150,.94),rgba(10,13,46,.98));-webkit-backdrop-filter:blur(30px);backdrop-filter:blur(30px);transform:translateY(102%);transition:transform .6s var(--ease);overflow-y:auto;scrollbar-width:none}
+.now::-webkit-scrollbar{display:none}
+.now.open{transform:none}
+.nhead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.nhead small{display:block;color:var(--muted);font-size:10px;letter-spacing:.14em;text-transform:uppercase;text-align:center}
+.nhead .right{display:flex;align-items:center;gap:8px}
+.nhead .flag{width:18px;height:23px}
+.artwrap{position:relative;display:grid;place-items:center;margin:18px 0 12px}
+.ring{position:absolute;left:50%;top:50%;translate:-50% -50%;width:min(70vw,300px);aspect-ratio:1;border-radius:50%;background:conic-gradient(from 0deg,var(--a),var(--b),var(--c),var(--a));filter:blur(24px);opacity:.5;animation:spin 9s linear infinite;animation-play-state:paused}
+.now.playing .ring{animation-play-state:running}
+@keyframes spin{to{transform:rotate(360deg)}}
+#art{position:relative;width:min(70vw,300px);aspect-ratio:1;border-radius:30px;touch-action:none;cursor:grab;transition:transform .25s var(--ease);box-shadow:0 24px 50px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.3)}
+#art:active{cursor:grabbing}
+.in-r{animation:inR .55s var(--ease)}
+.in-l{animation:inL .55s var(--ease)}
+@keyframes inR{from{opacity:0;transform:translateX(60px) scale(.94)}}
+@keyframes inL{from{opacity:0;transform:translateX(-60px) scale(.94)}}
+.hp{position:absolute;left:50%;top:50%;font-size:24px;color:var(--b);pointer-events:none;text-shadow:0 0 14px rgba(255,95,162,.7);animation:hp .9s var(--ease) forwards}
+@keyframes hp{0%{transform:translate(-50%,-50%) scale(.3);opacity:1}100%{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1.2);opacity:0}}
+.tinfo{text-align:center;margin-top:2px}
+.tinfo h2{font-size:24px;font-weight:700}
+.tinfo p{margin:4px 0 0;color:var(--muted)}
+.hd{display:inline-block;margin-left:6px;padding:2px 6px;border-radius:6px;background:rgba(95,230,255,.18);color:var(--c);font:700 10px Inter,sans-serif;vertical-align:middle}
+.spec{display:flex;align-items:flex-end;justify-content:center;gap:4px;height:44px;margin:14px 0 2px}
+.spec i{width:5px;height:100%;border-radius:4px;background:linear-gradient(var(--c),var(--b));transform:scaleY(.15);transform-origin:bottom;animation:spec 1s ease-in-out infinite alternate;animation-play-state:paused}
+.now.playing .spec i{animation-play-state:running}
+@keyframes spec{from{transform:scaleY(.15)}to{transform:scaleY(1)}}
+.prog{margin-top:12px}
+.bar{position:relative;height:22px;touch-action:none;cursor:pointer}
+.track,#fill{position:absolute;left:0;right:0;top:50%;height:5px;margin-top:-2.5px;border-radius:5px}
+.track{background:rgba(255,255,255,.2)}
+#fill{width:0;right:auto;background:linear-gradient(90deg,var(--c),var(--b))}
+#knob{position:absolute;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px rgba(255,255,255,.2),0 4px 12px rgba(0,0,0,.4);transition:transform .2s var(--ease)}
+.bar:active #knob{transform:scale(1.35)}
+.times{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.ctrls{display:flex;align-items:center;justify-content:space-between;margin:12px 2px 4px}
+.ctrls .ibtn{width:44px;height:44px}
+.ctrls .ibtn.on{color:var(--c)}
+.ctrls .ibtn .ic{width:22px;height:22px}
+.big{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(160deg,rgba(255,255,255,.35),rgba(255,255,255,.08));border:1px solid rgba(255,255,255,.3);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 16px 36px rgba(0,0,0,.4)}
+.big .ic{width:30px;height:30px}
+.acts{display:flex;justify-content:space-around;padding:6px;margin-top:14px}
+.acts button{width:56px;height:52px;border-radius:16px;display:grid;place-items:center}
+.acts .liked{color:var(--b)}
+.acts .liked .ic path{fill:currentColor}
+.toast{position:absolute;left:50%;bottom:150px;transform:translate(-50%,20px);opacity:0;padding:10px 16px;border-radius:999px;background:rgba(15,18,60,.88);border:1px solid rgba(255,255,255,.2);font-size:12.5px;transition:opacity .3s,transform .4s var(--ease);pointer-events:none;z-index:50;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
 
-.flagBtn{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#ffffff18;border:1px solid #ffffff30;backdrop-filter:blur(12px);box-shadow:0 5px 18px #05071c44;padding:5px}
-.flagBtn svg{width:27px;height:36px;display:block;filter:drop-shadow(0 2px 3px #0008)}
+<div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="np" viewBox="0 0 100 124"><polygon points="8,8 72,38 8,64 84,98 8,118" fill="#dc143c" stroke="#003893" stroke-width="5" stroke-linejoin="round"/><circle cx="26" cy="32" r="7" fill="#fff"/><circle cx="30" cy="29" r="6" fill="#dc143c"/><circle cx="32" cy="92" r="6.5" fill="#fff"/></symbol>
+</defs></svg>
 
-.page{display:none;padding-top:17px}.page.active{display:block}.greeting{font-size:13px;color:#c4c5e9}.title{font-size:25px;font-weight:850;letter-spacing:-.7px;margin:4px 0 15px}
-.searchbox{display:flex;gap:8px;align-items:center;background:#ffffff16;border:1px solid #ffffff22;border-radius:15px;padding:0 13px;height:47px;margin:14px 0 17px;backdrop-filter:blur(12px)}.searchbox input{background:none;border:0;outline:0;color:white;min-width:0;flex:1}.searchbox input::placeholder{color:#c1c3e0}.searchbox button{background:none;font-size:19px}
-.hero{height:205px;border-radius:24px;position:relative;overflow:hidden;padding:20px;background:linear-gradient(115deg,#5e4bd1,#a64ac9 52%,#f071bb);box-shadow:0 15px 35px #080b2b80;margin:7px 0 22px}
-.hero:before{content:"";position:absolute;width:195px;height:195px;border-radius:50%;right:-20px;top:5px;background:radial-gradient(circle at 35% 30%,#fff8,#ffffff08 60%);filter:blur(2px)}
-.hero:after{content:"♫";position:absolute;right:32px;top:18px;font-size:145px;font-weight:900;color:#ffffff2b;transform:rotate(-12deg)}
-.hero .tag{font-size:10px;letter-spacing:1.7px;font-weight:850;color:#fff}.hero h2{font-size:25px;line-height:1.08;margin:12px 0 7px;max-width:210px;position:relative;z-index:1}.hero p{font-size:11px;line-height:1.4;color:#f4eaff;max-width:185px;position:relative;z-index:1}.hero button{position:relative;z-index:2;background:white;color:#30206f;padding:10px 15px;border-radius:20px;font-size:11px;font-weight:850;box-shadow:0 5px 15px #321c6b55}
-.sectionHead{display:flex;align-items:center;justify-content:space-between;margin:20px 0 11px}.sectionHead h3{font-size:16px;margin:0}.sectionHead button{background:none;color:#c4b6ff;font-size:11px;font-weight:750}
-.chips{display:flex;gap:8px;overflow:auto;padding:2px 0 9px;scrollbar-width:none}.chip{flex-shrink:0;background:#ffffff16;border:1px solid #ffffff20;border-radius:14px;padding:10px 13px;font-size:11px;color:#e8e4ff}.chip.active{background:linear-gradient(120deg,#a65eff,#e46bd2);border-color:transparent}
-.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.tile{background:linear-gradient(145deg,#ffffff20,#ffffff09);border:1px solid #ffffff20;border-radius:17px;padding:9px;min-width:0;backdrop-filter:blur(12px);cursor:pointer}.art{aspect-ratio:1;border-radius:12px;display:grid;place-items:center;font-size:34px;overflow:hidden;background:linear-gradient(135deg,#ef83cf,#6b69ef 55%,#3bbce8);box-shadow:inset 0 0 25px #ffffff22}.art img,.miniArt img,.bigArt img{width:100%;height:100%;object-fit:cover}.tile b{display:block;font-size:11px;margin:8px 0 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tile small{display:block;color:#c2c4e3;font-size:9px}
-.tracklist{display:grid;gap:7px}.track{display:flex;align-items:center;gap:10px;padding:8px;border-radius:14px;background:#ffffff0c;border:1px solid #ffffff0d}.miniArt{width:48px;height:48px;border-radius:11px;background:linear-gradient(135deg,#f184cf,#4d79ed);display:grid;place-items:center;flex-shrink:0;font-size:21px;overflow:hidden}.trackInfo{flex:1;min-width:0}.trackInfo b,.trackInfo small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.trackInfo b{font-size:12px}.trackInfo small{font-size:10px;color:#b9bbdf;margin-top:4px}.track button{width:34px;height:34px;border-radius:50%;background:#ffffff18;font-size:14px}.track button.play{background:linear-gradient(135deg,#b36bff,#ec70ce);box-shadow:0 4px 13px #b36bff55}
-.glassCard{background:linear-gradient(145deg,#ffffff1c,#ffffff08);border:1px solid #ffffff20;border-radius:20px;padding:15px;backdrop-filter:blur(15px);margin:13px 0}.hint{font-size:11px;color:#c3c4e3;line-height:1.5}.action{padding:11px 15px;border-radius:13px;background:linear-gradient(120deg,#a66bff,#e36dcb);font-size:12px;font-weight:800}.secondary{background:#ffffff19;border:1px solid #ffffff25}
-.bottomNav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);padding:9px 10px calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:space-around;background:#11143beF;border-top:1px solid #ffffff20;backdrop-filter:blur(22px);z-index:12}.navItem{display:grid;justify-items:center;gap:3px;background:none;color:#aeb1d7;font-size:9px;min-width:52px}.navItem span{font-size:19px}.navItem.active{color:#ff9ce8}.navItem.active span{filter:drop-shadow(0 0 8px #e87bff)}
-.miniPlayer{position:fixed;bottom:66px;left:50%;transform:translateX(-50%);width:min(492px,calc(100% - 24px));padding:8px 10px;border-radius:15px;background:linear-gradient(110deg,#4e4ab1f2,#9a4cacf2);border:1px solid #ffffff30;box-shadow:0 7px 25px #05082099;display:none;align-items:center;gap:9px;z-index:11;backdrop-filter:blur(20px)}.miniPlayer.show{display:flex}.miniPlayer .miniArt{width:39px;height:39px}.miniPlayer .trackInfo b{font-size:11px}.miniPlayer .trackInfo small{font-size:9px}.miniPlayer button{background:none;font-size:18px}
-.fullPlayer{position:fixed;inset:0;z-index:20;background:radial-gradient(ellipse at 50% 15%,#7252c9,#222b78 48%,#090d2b 90%);display:none;flex-direction:column;align-items:center;padding:calc(18px + env(safe-area-inset-top)) 25px 25px;overflow:auto}.fullPlayer.open{display:flex}.playerTop{width:100%;display:flex;justify-content:space-between;align-items:center;color:#eeeaff;font-size:12px}.bigArt{width:min(78vw,340px);aspect-ratio:1;margin:36px auto 24px;border-radius:27px;display:grid;place-items:center;font-size:100px;background:linear-gradient(135deg,#f081d6,#695ce2,#45bce9);box-shadow:0 22px 55px #05082299;overflow:hidden;border:1px solid #ffffff40}.songMeta{text-align:center;width:100%}.songMeta h2{font-size:22px;margin:0 0 5px}.songMeta p{color:#d1c8f5;font-size:12px;margin:0}.playerProgress{width:100%;display:flex;gap:9px;align-items:center;margin:26px 0 16px;font-size:10px;color:#d9d5f5}.playerProgress input{flex:1;accent-color:#ff9ce8}.bigControls{display:flex;align-items:center;justify-content:center;gap:25px}.bigControls button{background:none;font-size:23px}.bigControls .mainPlay{width:63px;height:63px;border-radius:50%;background:#fff;color:#50388c;font-size:24px;box-shadow:0 8px 24px #090d2b77}.playerExtras{display:flex;justify-content:space-around;width:100%;margin-top:28px}.playerExtras button{background:none;color:#f5dafa;font-size:17px}
-.empty{padding:22px;text-align:center;color:#c2c4e3;font-size:12px;border:1px dashed #ffffff35;border-radius:16px;line-height:1.5}
-@media(min-width:520px){body{padding-top:12px}.app{border-left:1px solid #ffffff0c;border-right:1px solid #ffffff0c}.bottomNav{bottom:0}}
+<div class="app" id="app">
+  <header class="top pad">
+    <div class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="brand">SoundWave<small>नमस्ते · Feel the music</small></div>
+    <svg class="flag" viewBox="0 0 100 124" role="img" aria-label="Nepal flag"><use href="#np"/></svg>
+    <div style="margin-left:auto;display:flex;gap:8px;align-items:center">
+      <button class="ibtn glass rip" data-act="toast" data-msg="No new notifications" aria-label="Notifications"><span class="ico" data-ico="bell"></span></button>
+      <button class="av rip" data-tab="profile" aria-label="Profile">S</button><svg class="flag" style="width:26px;height:33px" viewBox="0 0 100 124" aria-label="Nepal flag"><use href="#np"/></svg>
+    </div>
+  </header>
 
-/* SOUNDWAVE premium visual refresh */
-:root{--bg:#080b24;--panel:#171d50;--purple:#9b69ff;--pink:#ef6bd5;--blue:#4f8dff}
-body{background:radial-gradient(ellipse at 12% 8%,#6245bd 0,transparent 38%),radial-gradient(ellipse at 90% 46%,#174f91 0,transparent 42%),linear-gradient(160deg,#080a20,#111447 58%,#070a22)}
-.app{max-width:520px;padding-left:18px;padding-right:18px}
-header{height:76px;margin:0 -18px;padding:0 20px;background:rgba(10,13,43,.78);border-bottom:1px solid #ffffff20}
-.brandIcon{width:42px;height:42px;border-radius:15px;font-size:23px}
-.brand{font-size:17px;letter-spacing:.4px}.brand small{font-size:9px;letter-spacing:2.5px}
-.page{padding-top:23px}.greeting{font-size:14px;color:#d0c9f8}.title{font-size:30px;margin:5px 0 17px}
-.searchbox{height:54px;border-radius:18px;background:#ffffff19;border-color:#ffffff30;box-shadow:0 10px 30px #05071c30}
-.hero{height:245px;border-radius:26px;padding:22px;margin:10px 0 26px;background:linear-gradient(90deg,rgba(19,17,65,.94),rgba(35,26,91,.64) 48%,rgba(19,17,65,.12)),url('https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=1000&q=85') center/cover;box-shadow:0 18px 42px #05071c99;border:1px solid #ffffff2b}
-.hero:before{content:none}.hero:after{content:none}.hero .tag{font-size:10px;letter-spacing:2px;color:#f2caff}.hero h2{font-size:31px;max-width:220px;margin:16px 0 8px;text-shadow:0 3px 18px #080820}.hero p{font-size:12px;max-width:190px}.hero button{padding:11px 17px;border-radius:22px;font-size:12px}
-.sectionHead{margin:24px 0 13px}.sectionHead h3{font-size:18px;font-weight:800}.sectionHead button{font-size:12px}
-.tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}.tile{padding:8px;border-radius:19px;background:linear-gradient(145deg,#ffffff22,#ffffff0a);border-color:#ffffff25;box-shadow:0 8px 22px #03061b55}.art{border-radius:14px;background-size:cover;background-position:center;position:relative}.art:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,#07091d66)}.tiles .tile:nth-child(1) .art{background-image:url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=500&q=80')}.tiles .tile:nth-child(2) .art{background-image:url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=500&q=80')}.tiles .tile:nth-child(3) .art{background-image:url('https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=500&q=80')}
-.tile b{font-size:12px;margin:9px 0 4px}.tile small{font-size:10px}
-.tracklist{gap:9px}.track{padding:9px;border-radius:17px;background:linear-gradient(110deg,#ffffff1b,#ffffff08);border:1px solid #ffffff20;box-shadow:0 7px 20px #03061b35}.miniArt{width:54px;height:54px;border-radius:14px}.trackInfo b{font-size:13px}.trackInfo small{font-size:10px}.track button{width:37px;height:37px;background:#ffffff1c}.track button.play{background:linear-gradient(135deg,#a46bff,#ed6fd3)}
-.glassCard{border-radius:22px;background:linear-gradient(145deg,#ffffff20,#ffffff09);border-color:#ffffff25;box-shadow:0 12px 28px #03061b44}
-.bottomNav{background:rgba(10,13,43,.91);border-top:1px solid #ffffff24;padding-top:11px;box-shadow:0 -8px 28px #05071c55}.navItem{font-size:10px;gap:4px}.navItem span{font-size:21px}.navItem.active{color:#ff9de8}
-.miniPlayer{bottom:72px;border-radius:18px;padding:9px 12px;background:linear-gradient(110deg,rgba(58,55,145,.97),rgba(130,55,151,.97));border:1px solid #ffffff3d}
-.fullPlayer{background:radial-gradient(ellipse at 50% 20%,#8b5be0,#29327e 52%,#080b24 100%)}.bigArt{width:min(78vw,350px);border-radius:30px;box-shadow:0 25px 65px #05071caa}.bigControls .mainPlay{background:linear-gradient(135deg,#fff,#f4dfff);color:#583e9b}
-.chip{border-radius:16px;padding:11px 15px}.chip.active{box-shadow:0 6px 18px #bd65ff55}
-@media(max-width:380px){.hero{height:225px}.hero h2{font-size:27px}.title{font-size:27px}}
+  <main class="views">
+    <section class="view pad on" data-view="home">
+      <p class="eyebrow">Good evening</p>
+      <h1 class="disp" style="font-size:26px">What's playing tonight?</h1>
+      <div class="banner glass">
+        <div>
+          <h2 class="disp">Good Vibes Only</h2>
+          <p>Curated playlist for your best moments.</p>
+        </div>
+        <button class="pill rip" data-play="0"><span class="ico" data-ico="play"></span>Play Now</button>
+        <div class="cov" style="--c1:#7c5cff;--c2:#ff5fa2;--c3:#1d2073"></div>
+      </div>
+      <div class="sec"><h3>Recently Played</h3><button class="link" data-act="toast" data-msg="Full history coming soon">See all</button></div>
+      <div class="recent" id="recent"></div>
+      <div class="sec"><h3>Recommended for you</h3><button class="link" data-act="toast" data-msg="More picks loading">See all</button></div>
+      <div class="list" id="rec"></div>
+    </section>
 
-</style></head><body>
-<div class="app">
-<header><div class="brand"><div class="brandIcon">♫</div><div>SOUNDWAVE<small>NEPALI BHAI MUSIC</small></div></div><button class="flagBtn" id="profileBtn" aria-label="Nepal" title="Nepal">
-<svg viewBox="0 0 32 42" role="img" aria-label="Nepal flag">
-<path d="M2 2 H29 L14 17 H29 L14 40 H2 Z" fill="#DC143C" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round"/>
-<circle cx="9" cy="12" r="3.2" fill="#fff"/>
-<path d="M5.8 11.8c1.4 1.5 3.8 1.8 5.5.6-1 2.7-4.3 3.1-5.5-.6Z" fill="#DC143C"/>
-<circle cx="9" cy="29" r="3.2" fill="#fff"/>
-<path d="M9 24.8l.9 2.4 2.4.1-1.9 1.5.7 2.4-2.1-1.4-2.1 1.4.7-2.4-1.9-1.5 2.4-.1Z" fill="#fff"/>
-</svg></button></header>
-<section class="page active" id="homePage">
-<div class="greeting">Good evening ✨</div><div class="title">Feel the music.</div>
-<div class="searchbox"><span>⌕</span><input id="homeSearch" placeholder="Search songs, artists..."><button id="goSearch">➜</button></div>
-<div class="hero"><div class="tag">SOUNDWAVE • YOUR DAILY MIX</div><h2>Good Vibes<br>Only</h2><p>Feel every beat. Discover music made for your moments.</p><button id="mixPlay">▶ Play Now</button></div>
-<div class="sectionHead"><h3>Recently Played</h3><button data-goto="libraryPage">See all</button></div><div class="tiles" id="recentTiles"><div class="tile"><div class="art">🌴</div><b>Chill Mix</b><small>Relaxing sounds</small></div><div class="tile"><div class="art">🌌</div><b>Lo-Fi Beats</b><small>Focus & relax</small></div><div class="tile"><div class="art">⭐</div><b>Top Hits</b><small>Popular music</small></div></div>
-<div class="sectionHead"><h3>Recommended for you</h3><button data-goto="explorePage">Explore</button></div><div class="tracklist" id="homeTracks"><div class="empty">Search for music online or add songs from your phone to get started.</div></div>
-</section>
-<section class="page" id="explorePage"><div class="greeting">Find your next favorite</div><div class="title">Explore</div><div class="searchbox"><span>⌕</span><input id="exploreSearch" placeholder="Search music library..."><button id="exploreGo">➜</button></div><div class="chips"><button class="chip active" data-query="collection:netlabels">♫ All Music</button><button class="chip" data-query="mediatype:audio AND (jazz)">🎷 Jazz</button><button class="chip" data-query="mediatype:audio AND (rock)">🎸 Rock</button><button class="chip" data-query="mediatype:audio AND (classical)">🎻 Classical</button><button class="chip" data-query="mediatype:audio AND (ambient)">☁ Ambient</button></div><div class="sectionHead"><h3>Trending music</h3><button id="featuredBtn">Refresh</button></div><div class="tracklist" id="onlineResults"><div class="empty">Choose a genre or search for a song or artist.</div></div><div class="glassCard"><b style="font-size:13px">Listen from your phone</b><p class="hint">Add your MP3 or other supported audio files in Library. Your files stay on your device.</p><button class="action" data-goto="libraryPage">Open Library</button></div></section>
-<section class="page" id="libraryPage"><div class="greeting">Your personal collection</div><div class="title">My Library</div><div class="glassCard"><b>On this device</b><p class="hint">Choose audio files from your phone. They are not uploaded anywhere.</p><label class="action" for="fileInput" style="display:inline-block;cursor:pointer">＋ Add music</label><input type="file" id="fileInput" accept="audio/*" multiple hidden></div><div class="sectionHead"><h3>Your songs</h3><span id="localCount" class="hint">0 tracks</span></div><div id="localTracks" class="tracklist"><div class="empty">No local music added yet.</div></div><div class="sectionHead"><h3>Favorites ♥</h3></div><div id="favoriteTracks" class="tracklist"><div class="empty">Your liked songs appear here.</div></div></section>
-<section class="page" id="searchPage"><div class="greeting">Find the sound you love</div><div class="title">Search</div><div class="searchbox"><span>⌕</span><input id="mainSearch" placeholder="Song, artist or keyword..."><button id="mainGo">➜</button></div><div class="hint">Search free audio catalog results. Playback depends on available audio files and your connection.</div><div id="searchResults" class="tracklist" style="margin-top:17px"><div class="empty">Type a song or artist name to search.</div></div></section>
-<section class="page" id="profilePage"><div class="greeting">Welcome to your music space</div><div class="title">Profile</div><div class="glassCard" style="text-align:center;padding:27px"><div class="brandIcon" style="width:65px;height:65px;border-radius:22px;margin:auto;font-size:31px">♫</div><h2 style="margin-bottom:4px">Music Lover</h2><p class="hint">Nepali Bhai Music Player</p></div><div class="glassCard"><b>About this player</b><p class="hint">A free online and offline music player. Online audio search uses Internet Archive. Please check each item's license and usage terms.</p></div><div class="glassCard"><b>Install on your phone</b><p class="hint">Open this site in Chrome, tap the three-dot menu, then choose Install app or Add to Home screen.</p></div></section>
+    <section class="view pad" data-view="explore">
+      <div class="sec" style="margin-top:6px;align-items:center">
+        <div><h1 class="disp" style="font-size:26px">Explore</h1><p class="eyebrow" style="margin:2px 0 0">Discover new music everyday</p></div>
+        <button class="ibtn glass rip" data-act="toast" data-msg="Search is on the way" aria-label="Search"><span class="ico" data-ico="search"></span></button>
+      </div>
+      <div class="chips" id="chips"></div>
+      <div class="sec"><h3>Trending Now</h3><span class="link">Top 10</span></div>
+      <div class="list" id="trend"></div>
+      <div class="sec"><h3>Made for you</h3><span class="link">Fresh</span></div>
+      <div class="made" id="made"></div>
+    </section>
+
+    <section class="view pad" data-view="search">
+<h1 class="disp" style="font-size:26px;margin-top:6px">Search Music</h1>
+<p class="eyebrow">Search online audio or play music from your phone</p>
+<form id="musicSearch" style="display:flex;gap:8px;margin:14px 0"><input id="searchInput" type="search" placeholder="Search songs, artists..." style="min-width:0;flex:1;padding:13px;border-radius:16px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.12);color:white;font:inherit"><button class="pill" type="submit">Search</button></form>
+<div class="sec"><h3>Online results</h3><span class="link" id="searchStatus">Search to begin</span></div><div class="list" id="searchResults"></div>
+<div class="sec"><h3>Play from your phone</h3></div><label class="row glass rip"><span class="round">＋</span><span class="meta"><b>Choose audio files</b><span>MP3, M4A, WAV and more</span></span><input id="localAudio" type="file" accept="audio/*" multiple hidden></label>
+</section><section class="view pad" data-view="library">
+      <h1 class="disp" style="font-size:26px;margin-top:6px">Your Library</h1>
+      <div class="list" style="margin-top:14px">
+        <button class="row glass rip" data-act="toast" data-msg="Opened Himalaya Mix"><div class="cov" style="--c1:#5fe6ff;--c2:#7c5cff;--c3:#0d1c4f"></div><div class="meta"><b>Himalaya Mix</b><span>24 songs</span></div><span class="ico" data-ico="chevR"></span></button>
+        <button class="row glass rip" data-act="toast" data-msg="Opened Monsoon Lo-Fi"><div class="cov" style="--c1:#9aa7ff;--c2:#3b2a8a;--c3:#0c1030"></div><div class="meta"><b>Monsoon Lo-Fi</b><span>15 songs</span></div><span class="ico" data-ico="chevR"></span></button>
+        <button class="row glass rip" data-act="toast" data-msg="Opened Road to Pokhara"><div class="cov" style="--c1:#ff8a5c;--c2:#ff5fa2;--c3:#2a1450"></div><div class="meta"><b>Road to Pokhara</b><span>12 songs</span></div><span class="ico" data-ico="chevR"></span></button>
+      </div>
+    </section>
+
+    <section class="view pad" data-view="profile">
+      <div class="glass" style="margin-top:10px;padding:22px;text-align:center">
+        <div class="av" style="width:76px;height:76px;margin:0 auto;font-size:26px">S</div>
+        <h2 class="disp" style="margin-top:12px;font-size:20px">Listener</h2>
+        <p style="margin:4px 0 0;color:var(--muted)">Nepali Mix lover</p>
+      </div>
+      <div class="stats">
+        <div class="glass"><b>128</b><span>Songs</span></div>
+        <div class="glass"><b>42h</b><span>Listened</span></div>
+        <div class="glass"><b>9</b><span>Playlists</span></div>
+      </div>
+      <div class="glass" style="margin-top:12px;padding:16px;display:flex;align-items:center;gap:12px">
+        <svg class="flag" viewBox="0 0 100 124" aria-hidden="true"><use href="#np"/></svg>
+        <div><b>Made in Nepal</b><div style="color:var(--muted);font-size:12px">Nepali songs get the first spot in your mix</div></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="dock">
+    <div class="mini glass rip" data-act="openNow" id="mini">
+      <div class="cov" id="mcov"></div>
+      <div class="meta"><b id="mt">Dreams Tonight</b><span id="ma">Kiran Lama</span></div>
+      <button class="round rip" data-act="pp" aria-label="Play or pause" id="mpp"></button>
+      <div class="mbar"><i id="mfill"></i></div>
+    </div>
+    <nav class="tabs glass">
+      <button class="tab on rip" data-tab="home"><span class="ico" data-ico="home"></span>Home</button>
+      <button class="tab rip" data-tab="explore"><span class="ico" data-ico="explore"></span>Explore</button>
+      <button class="tab rip" data-tab="library"><span class="ico" data-ico="library"></span>Library</button><button class="tab rip" data-tab="search"><span class="ico" data-ico="search"></span>Search</button>
+      <button class="tab rip" data-tab="profile"><span class="ico" data-ico="user"></span>Profile</button>
+    </nav>
+  </div>
+
+  <div class="now pad" id="now">
+    <div class="nhead">
+      <button class="ibtn glass rip" data-act="close" aria-label="Close player"><span class="ico" data-ico="chev"></span></button>
+      <div><small>Now Playing</small></div>
+      <div class="right">
+        <svg class="flag" viewBox="0 0 100 124" aria-hidden="true"><use href="#np"/></svg>
+        <button class="ibtn glass rip" data-act="toast" data-msg="More options" aria-label="More"><span class="ico" data-ico="dots"></span></button>
+      </div>
+    </div>
+
+    <div class="artwrap">
+      <div class="ring"></div>
+      <div class="cov" id="art" role="img" aria-label="Album art. Swipe to change track, double tap to like"></div>
+    </div>
+
+    <div class="tinfo">
+      <h2 class="disp" id="nt">Dreams Tonight</h2>
+      <p id="na">Kiran Lama</p>
+    </div>
+
+    <div class="spec" id="spec"></div>
+
+    <div class="prog">
+      <div class="bar" id="bar"><div class="track"></div><div id="fill"></div><div id="knob"></div></div>
+      <div class="times"><span id="tc">0:00</span><span id="td">3:56</span></div>
+    </div>
+
+    <div class="ctrls">
+      <button class="ibtn rip" data-act="shuffle" id="shb" aria-label="Shuffle"><span class="ico" data-ico="shuffle"></span></button>
+      <button class="ibtn rip" data-act="prev" aria-label="Previous"><span class="ico" data-ico="prev"></span></button>
+      <button class="big rip" data-act="pp" id="pp" aria-label="Play or pause"></button>
+      <button class="ibtn rip" data-act="next" aria-label="Next"><span class="ico" data-ico="next"></span></button>
+      <button class="ibtn rip" data-act="repeat" id="rpb" aria-label="Repeat"><span class="ico" data-ico="repeat"></span></button>
+    </div>
+
+    <div class="acts glass">
+      <button class="rip" data-act="share" aria-label="Share"><span class="ico" data-ico="share"></span></button>
+      <button class="rip" data-act="like" id="likeBtn" aria-label="Like"><span class="ico" data-ico="heart"></span></button>
+      <button class="rip" data-act="download" aria-label="Download"><span class="ico" data-ico="download"></span></button>
+      <button class="rip" data-act="queue" aria-label="Add to queue"><span class="ico" data-ico="queue"></span></button>
+    </div>
+
+    <div class="sec" style="margin-top:16px"><h3>Up Next</h3><button class="link" data-act="toast" data-msg="Queue shuffled">See all</button></div>
+    <div class="list" id="upn"></div>
+  </div>
+
+  <audio id="audio" preload="none"></audio><div class="toast" id="toast"></div>
 </div>
-<div class="miniPlayer" id="miniPlayer"><div class="miniArt" id="miniCover">♫</div><div class="trackInfo" id="miniOpen"><b id="miniTitle">Choose a song</b><small id="miniArtist">Ready to play</small></div><button id="miniPlay">▶</button><button id="miniNext">⏭</button></div>
-<nav class="bottomNav"><button class="navItem active" data-page="homePage"><span>⌂</span>Home</button><button class="navItem" data-page="explorePage"><span>◎</span>Explore</button><button class="navItem" data-page="libraryPage"><span>▣</span>Library</button><button class="navItem" data-page="searchPage"><span>⌕</span>Search</button><button class="navItem" data-page="profilePage"><span>♙</span>Profile</button></nav>
-<div class="fullPlayer" id="fullPlayer"><div class="playerTop"><button id="closePlayer" class="round">⌄</button><b>NOW PLAYING</b><button class="round" id="playerMore">⋮</button></div><div class="bigArt" id="bigCover">♫</div><div class="songMeta"><h2 id="bigTitle">Choose a song</h2><p id="bigArtist">Nepali Bhai Music</p></div><div class="playerProgress"><span id="elapsed">0:00</span><input id="seek" type="range" min="0" max="100" value="0"><span id="total">0:00</span></div><div class="bigControls"><button id="shuffleBtn">⤨</button><button id="prevBtn">⏮</button><button class="mainPlay" id="bigPlay">▶</button><button id="nextBtn">⏭</button><button id="repeatBtn">↻</button></div><div class="playerExtras"><button id="shareBtn">♧</button><button id="bigLike">♡</button><button id="downloadBtn">⇩</button><button id="queueBtn">☷</button></div></div>
-<audio id="audio" preload="metadata"></audio>
+
 <script>
-const $=id=>document.getElementById(id),audio=$('audio');let localSongs=[],onlineSongs=[],queue=[],current=-1,favorites=JSON.parse(localStorage.getItem('nbm2_favs')||'[]'),repeat=false,shuffle=false;
-const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmt=t=>Number.isFinite(t)?Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0'):'0:00';
-function nav(page){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===page));document.querySelectorAll('.navItem').forEach(b=>b.classList.toggle('active',b.dataset.page===page));window.scrollTo({top:0,behavior:'smooth'})}
-document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>nav(b.dataset.page));document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>nav(b.dataset.goto));
-$('profileBtn').onclick=()=>nav('profilePage');
-function trackHTML(s,i,source){return `<div class="track"><div class="miniArt">${s.cover?`<img src="${esc(s.cover)}">`:'♫'}</div><div class="trackInfo"><b>${esc(s.title)}</b><small>${esc(s.artist||'Unknown artist')}</small></div><button data-heart="${esc(s.id)}">${favorites.includes(s.id)?'♥':'♡'}</button><button class="play" data-song="${i}" data-source="${source}">▶</button></div>`}
+const T=[
+{t:"Dreams Tonight",a:"Kiran Lama",d:236,c:["#7c5cff","#ff5fa2","#1d2073"]},
+{t:"Himal Breeze",a:"Asha Gurung",d:198,c:["#5fe6ff","#7c5cff","#0d1c4f"]},
+{t:"Sunset Drive",a:"Dev Thapa",d:214,c:["#ff8a5c","#ff5fa2","#2a1450"]},
+{t:"Mountain Echo",a:"Maya Rai",d:187,c:["#dc143c","#ffb3c1","#1a1040"]},
+{t:"Lo-Fi Monsoon",a:"Ritu Sharma",d:172,c:["#9aa7ff","#3b2a8a","#0c1030"]}
+];
+const P={
+home:'<path d="M3.5 11L12 4l8.5 7"/><path d="M6 10v9.5h4v-5h4v5h4V10"/>',
+explore:'<circle cx="12" cy="12" r="8.5"/><path d="M15.2 8.8l-1.9 4.5-4.5 1.9 1.9-4.5z"/>',
+library:'<path d="M4 5h4v14H4zM10 5h4v14h-4zM16.5 6.2l3.9-1 2.7 11.6-3.9 1z"/>',
+user:'<circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5c1.4-3.8 4.2-5.5 7.5-5.5s6.1 1.7 7.5 5.5"/>',
+bell:'<path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
+search:'<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.3-4.3"/>',
+chev:'<path d="M6 9l6 6 6-6"/>',
+chevR:'<path d="M9 6l6 6-6 6"/>',
+dots:'<circle cx="12" cy="5" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="19" r="1.6" fill="currentColor"/>',
+shuffle:'<path d="M3 7h3l8 10h4M3 17h3l3-4M15 7h6M18 4l3 3-3 3M18 14l3 3-3 3"/>',
+repeat:'<path d="M4 12V9a3 3 0 0 1 3-3h11M20 12v3a3 3 0 0 1-3 3H6M17 3l3 3-3 3M7 21l-3-3 3-3"/>',
+share:'<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.6M8.2 13.2l7.6 4.6"/>',
+download:'<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',
+queue:'<path d="M4 6h12M4 12h12M4 18h8M17 15v6M14 18h6"/>',
+heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+play:'<path d="M8 5.5v13l10.5-6.5z" fill="currentColor" stroke="none"/>',
+pause:'<rect x="6.5" y="5" width="4" height="14" rx="1.2" fill="currentColor" stroke="none"/><rect x="13.5" y="5" width="4" height="14" rx="1.2" fill="currentColor" stroke="none"/>',
+next:'<path d="M6 6l9 6-9 6z" fill="currentColor" stroke="none"/><path d="M17.5 6v12"/>',
+prev:'<path d="M18 6l-9 6 9 6z" fill="currentColor" stroke="none"/><path d="M6.5 6v12"/>',
+chevR2:'<path d="M9 6l6 6-6 6"/>'
+};
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const ICON=(p,cls='')=>`<svg class="ic ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const fmt=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
+const cov=(i,cls='')=>{const c=T[i].c;return `<div class="cov ${cls}" style="--c1:${c[0]};--c2:${c[1]};--c3:${c[2]}"></div>`};
+const setCov=(el,c)=>{el.style.setProperty('--c1',c[0]);el.style.setProperty('--c2',c[1]);el.style.setProperty('--c3',c[2]);};
+
+let cur=0,playing=false,pos=0,shuf=false,rep=false;
+const liked=T.map(()=>false);
+
+const row=i=>`<div class="row glass rip" data-open="${i}">${cov(i)}<div class="meta"><b>${T[i].t}</b><span>${T[i].a}</span></div>${cur===i?`<span class="eqs ${playing?'on':''}"><i></i><i></i><i></i></span>`:''}<button class="round rip" data-play="${i}" aria-label="Play ${T[i].t}">${ICON(P.play)}</button></div>`;
+
 function renderAll(){
-$('localCount').textContent=localSongs.length+' tracks';
-$('localTracks').innerHTML=localSongs.length?localSongs.map((s,i)=>trackHTML(s,i,'local')).join():'<div class="empty">No local music added yet.</div>';
-let fav=[...localSongs,...onlineSongs].filter(s=>favorites.includes(s.id));
-$('favoriteTracks').innerHTML=fav.length?fav.map((s,i)=>trackHTML(s,i,'fav')).join():'<div class="empty">Your liked songs appear here.</div>';
-$('homeTracks').innerHTML=(localSongs.length?localSongs.slice(0,3):onlineSongs.slice(0,3)).map((s,i)=>trackHTML(s,i,localSongs.length?'local':'online')).join()||'<div class="empty">Search music or add songs from your phone to get started.</div>';
+  $('#recent').innerHTML=[[0,'Chill Mix','20 songs'],[1,'Lo-Fi Beats','15 songs'],[2,'Top Hits','30 songs']]
+    .map(([i,n,s])=>`<div class="rc glass rip" data-open="${i}">${cov(i)}<b>${n}</b><span>${s}</span></div>`).join('');
+  $('#rec').innerHTML=[1,2,3].map(row).join('');
+  $('#trend').innerHTML=[4,0,2].map(row).join('');
+  $('#made').innerHTML=[['Workout Beats',2],['Focus Mode',3],['Sleep Sounds',4]]
+    .map(([n,i])=>`<button class="glass rip" data-play="${i}">${cov(i)}<span class="tx">${n}</span></button>`).join('');
+  $('#upn').innerHTML=[1,2].map(k=>row((cur+k)%T.length)).join('');
 }
-function updatePlayer(){if(current<0||!queue[current])return;let s=queue[current];$('miniPlayer').classList.add('show');$('miniTitle').textContent=s.title;$('miniArtist').textContent=s.artist||'Unknown artist';$('miniCover').innerHTML=s.cover?`<img src="${esc(s.cover)}">`:'♫';$('bigTitle').textContent=s.title;$('bigArtist').textContent=s.artist||'Unknown artist';$('bigCover').innerHTML=s.cover?`<img src="${esc(s.cover)}">`:'♫';$('miniPlay').textContent=audio.paused?'▶':'Ⅱ';$('bigPlay').textContent=audio.paused?'▶':'Ⅱ';$('bigLike').textContent=favorites.includes(s.id)?'♥':'♡'}
-function play(i,list){if(!list||!list.length)return;queue=list;current=(i+list.length)%list.length;let s=queue[current];if(!s.url&&s.identifier){resolveOnline(s).then(url=>{if(url){s.url=url;startAudio(s)}});return}startAudio(s)}
-function startAudio(s){audio.src=s.url;audio.play().then(updatePlayer).catch(()=>alert('Could not play this audio. Check your connection or choose another file.'));updatePlayer()}
-async function resolveOnline(s){try{let r=await fetch('https://archive.org/metadata/'+encodeURIComponent(s.identifier));let d=await r.json();let f=(d.files||[]).find(x=>/\.mp3$/i.test(x.name)&&!x.name.includes('__ia_thumb'))||(d.files||[]).find(x=>/\.(ogg|m4a|wav)$/i.test(x.name));if(!f)throw Error();return 'https://archive.org/download/'+encodeURIComponent(s.identifier)+'/'+f.name.split('/').map(encodeURIComponent).join('/')}catch(e){alert('No playable audio file found for this result. Try another song.');return null}}
-function toggle(){if(!audio.src){if(queue.length)play(0,queue);return}if(audio.paused)audio.play();else audio.pause();updatePlayer()}
-function like(id){favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];localStorage.setItem('nbm2_favs',JSON.stringify(favorites));renderAll();updatePlayer()}
-document.addEventListener('click',e=>{let b=e.target.closest('[data-song]');if(b){let src=b.dataset.source,list=src==='local'?localSongs:src==='online'?onlineSongs:[...localSongs,...onlineSongs].filter(s=>favorites.includes(s.id));play(+b.dataset.song,list);return}let h=e.target.closest('[data-heart]');if(h)like(h.dataset.heart)});
-async function search(q,target){if(!q.trim())return;target.innerHTML='<div class="empty">Searching the music library…</div>';try{let u='https://archive.org/advancedsearch.php?q='+encodeURIComponent('mediatype:audio AND ('+q+')')+'&fl[]=identifier,title,creator&rows=20&page=1&output=json';let r=await fetch(u);let d=await r.json();onlineSongs=(d.response?.docs||[]).map(x=>({id:'ia-'+x.identifier,identifier:x.identifier,title:x.title||x.identifier,artist:Array.isArray(x.creator)?x.creator.join(', '):(x.creator||'Internet Archive'),cover:'https://archive.org/services/img/'+encodeURIComponent(x.identifier)}));target.innerHTML=onlineSongs.length?onlineSongs.map((s,i)=>trackHTML(s,i,'online')).join():'<div class="empty">No results found. Try a different search.</div>';renderAll()}catch(e){target.innerHTML='<div class="empty">Could not connect. Check your internet and try again.</div>'}}
-$('goSearch').onclick=()=>{let q=$('homeSearch').value; $('mainSearch').value=q;nav('searchPage');search(q,$('searchResults'))};
-$('homeSearch').onkeydown=e=>{if(e.key==='Enter')$('goSearch').click()};
-$('exploreGo').onclick=()=>search($('exploreSearch').value,$('onlineResults'));
-$('exploreSearch').onkeydown=e=>{if(e.key==='Enter')$('exploreGo').click()};
-$('mainGo').onclick=()=>search($('mainSearch').value,$('searchResults'));
-$('mainSearch').onkeydown=e=>{if(e.key==='Enter')$('mainGo').click()};
-document.querySelectorAll('[data-query]').forEach(b=>b.onclick=()=>{document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));b.classList.add('active');search(b.dataset.query,$('onlineResults'))});
-$('featuredBtn').onclick=()=>search('collection:netlabels',$('onlineResults'));
-$('mixPlay').onclick=()=>{if(localSongs.length)play(0,localSongs);else nav('explorePage')};
-$('fileInput').onchange=e=>{localSongs.push(...[...e.target.files].map((f,i)=>({id:'local-'+Date.now()+'-'+i,title:f.name.replace(/\.[^.]+$/,''),artist:'On this device',url:URL.createObjectURL(f)})));renderAll()};
-$('miniPlay').onclick=toggle;$('bigPlay').onclick=toggle;$('miniNext').onclick=()=>play(current+1,queue);$('nextBtn').onclick=()=>play(shuffle?Math.floor(Math.random()*queue.length):current+1,queue);$('prevBtn').onclick=()=>play(current-1,queue);
-$('miniOpen').onclick=()=>{$('fullPlayer').classList.add('open')};$('closePlayer').onclick=()=>$('fullPlayer').classList.remove('open');
-$('bigLike').onclick=()=>{if(current>=0)like(queue[current].id)};
-$('shuffleBtn').onclick=()=>{shuffle=!shuffle;$('shuffleBtn').style.color=shuffle?'#ff9ce8':'white'};
-$('repeatBtn').onclick=()=>{repeat=!repeat;$('repeatBtn').style.color=repeat?'#ff9ce8':'white'};
-$('shareBtn').onclick=()=>{if(navigator.share&&current>=0)navigator.share({title:queue[current].title,text:'Listening with Nepali Bhai Music'}).catch(()=>{});else alert('Share is not available in this browser.')};
-$('downloadBtn').onclick=()=>{if(current>=0&&queue[current].url){let a=document.createElement('a');a.href=queue[current].url;a.download=queue[current].title+'.mp3';a.click()}else alert('This online track may not allow downloads. Use the source website and follow its license.')};
-$('queueBtn').onclick=()=>alert(queue.map(s=>s.title).join('\\n')||'Queue is empty');
-audio.onplay=updatePlayer;audio.onpause=updatePlayer;audio.ontimeupdate=()=>{if(audio.duration){$('seek').value=audio.currentTime/audio.duration*100;$('elapsed').textContent=fmt(audio.currentTime);$('total').textContent=fmt(audio.duration)}};
-$('seek').oninput=()=>{if(audio.duration)audio.currentTime=audio.duration*$('seek').value/100};
-audio.onended=()=>{if(repeat){audio.currentTime=0;audio.play()}else play(shuffle?Math.floor(Math.random()*queue.length):current+1,queue)};
-renderAll();
-if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-</script></body></html>
+
+function drawProgress(){
+  const p=Math.min(1,pos/T[cur].d)*100;
+  $('#fill').style.width=p+'%';
+  $('#knob').style.left=p+'%';
+  $('#mfill').style.width=p+'%';
+  $('#tc').textContent=fmt(pos);
+}
+
+function paint(dir=0){
+  const t=T[cur];
+  const art=$('#art');
+  setCov(art,t.c); setCov($('#mcov'),t.c);
+  $('#nt').innerHTML=`${t.t}<span class="hd">HD</span>`;
+  $('#na').textContent=t.a;
+  $('#td').textContent=fmt(t.d);
+  $('#mt').textContent=t.t;
+  $('#ma').textContent=t.a;
+  art.classList.remove('in-r','in-l'); void art.offsetWidth;
+  if(dir) art.classList.add(dir>0?'in-r':'in-l');
+  $('#likeBtn').classList.toggle('liked',liked[cur]);
+  $('#shb').classList.toggle('on',shuf);
+  $('#rpb').classList.toggle('on',rep);
+  $('#now').classList.toggle('playing',playing);
+  const icon=ICON(playing?P.pause:P.play);
+  $('#pp').innerHTML=icon; $('#mpp').innerHTML=icon;
+  renderAll();
+  drawProgress();
+}
+
+const audio=$('#audio');
+function setTrack(i,play,dir=0){cur=i;pos=0;audio.pause();audio.src=T[cur].src||'';paint(dir);if(play&&audio.src){audio.play().catch(()=>toast('Audio could not play. Try another song.'));}else{playing=false;paint(0);if(play)toast('Search for music or add a song from your phone.');}}
+function next(dir=1){const n=shuf?Math.floor(Math.random()*T.length):(cur+1)%T.length;setTrack(n,playing,dir);}
+function prev(){if(audio.currentTime>3){audio.currentTime=0;return;}setTrack((cur-1+T.length)%T.length,playing,-1);}
+function toggle(){if(!audio.src){toast('Search online music or add a song from your phone.');return;}if(audio.paused)audio.play().catch(()=>toast('Playback failed.'));else audio.pause();}
+function openNow(o){$('#now').classList.toggle('open',o);}
+
+function showView(v){
+  $$('.view').forEach(s=>s.classList.toggle('on',s.dataset.view===v));
+  $$('.tab').forEach(b=>b.classList.toggle('on',b.dataset.tab===v));
+}
+
+let toastTimer;
+function toast(m){
+  const t=$('#toast'); t.textContent=m; t.classList.add('on');
+  clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('on'),1600);
+}
+
+function burst(){
+  const art=$('#art');
+  for(let k=0;k<7;k++){
+    const h=document.createElement('span'); h.className='hp'; h.textContent='♥';
+    const a=(k/7)*Math.PI*2+Math.random()*.4, d=70+Math.random()*50;
+    h.style.setProperty('--x',Math.cos(a)*d+'px'); h.style.setProperty('--y',Math.sin(a)*d+'px');
+    art.appendChild(h); setTimeout(()=>h.remove(),950);
+  }
+}
+function likeNow(){
+  if(!liked[cur]){ liked[cur]=true; $('#likeBtn').classList.add('liked'); toast('Added to Liked Songs'); }
+  burst();
+}
+
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-tab],[data-play],[data-open],[data-act],[data-chip]');
+  if(!el) return;
+  if(el.dataset.tab){ showView(el.dataset.tab); return; }
+  if(el.dataset.chip){
+    $$('.chip').forEach(c=>c.classList.toggle('on',c===el));
+    toast('Showing '+el.dataset.chip); return;
+  }
+  if(el.dataset.play!==undefined){
+    const i=+el.dataset.play;
+    if(i===cur){ toggle(); } else setTrack(i,true,0);
+    return;
+  }
+  if(el.dataset.open!==undefined){ setTrack(+el.dataset.open,true,0); openNow(true); return; }
+  switch(el.dataset.act){
+    case 'pp': toggle(); break;
+    case 'next': next(1); break;
+    case 'prev': prev(); break;
+    case 'shuffle': shuf=!shuf; paint(0); toast(shuf?'Shuffle on':'Shuffle off'); break;
+    case 'repeat': rep=!rep; paint(0); toast(rep?'Repeat on':'Repeat off'); break;
+    case 'like':
+      if(liked[cur]){ liked[cur]=false; $('#likeBtn').classList.remove('liked'); toast('Removed from Liked Songs'); }
+      else likeNow();
+      break;
+    case 'download': toast('Saved for offline listening'); break;
+    case 'share': toast('Share sheet opens in the app'); break;
+    case 'queue': toast('Added to queue'); break;
+    case 'close': openNow(false); break;
+    case 'openNow': openNow(true); break;
+    case 'toast': toast(el.dataset.msg); break;
+  }
+});
+
+document.addEventListener('pointerdown',e=>{
+  const b=e.target.closest('.rip'); if(!b) return;
+  const r=b.getBoundingClientRect(), s=document.createElement('span');
+  const d=Math.max(r.width,r.height)*2;
+  s.className='ripple'; s.style.width=s.style.height=d+'px';
+  s.style.left=(e.clientX-r.left-d/2)+'px'; s.style.top=(e.clientY-r.top-d/2)+'px';
+  b.appendChild(s); setTimeout(()=>s.remove(),650);
+});
+
+const art=$('#art'); let sx=null, lastTap=0;
+art.addEventListener('pointerdown',e=>{ sx=e.clientX; art.setPointerCapture(e.pointerId); art.style.transition='none'; });
+art.addEventListener('pointermove',e=>{
+  if(sx!==null){ const dx=e.clientX-sx; art.style.transform=`translateX(${dx*.35}px) rotate(${dx*.03}deg)`; return; }
+  const r=art.getBoundingClientRect();
+  const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+  art.style.transform=`perspective(800px) rotateY(${x*16}deg) rotateX(${-y*16}deg) scale(1.02)`;
+});
+function endArt(e){
+  if(sx===null) return;
+  const dx=e.clientX-sx; sx=null;
+  art.style.transition=''; art.style.transform='';
+  if(dx<-50) next(1);
+  else if(dx>50) prev();
+  else if(Math.abs(dx)<8){
+    const now=Date.now();
+    if(now-lastTap<320){ likeNow(); lastTap=0; } else lastTap=now;
+  }
+}
+art.addEventListener('pointerup',endArt);
+art.addEventListener('pointercancel',()=>{ sx=null; art.style.transition=''; art.style.transform=''; });
+art.addEventListener('pointerleave',()=>{ if(sx===null) art.style.transform=''; });
+
+const bar=$('#bar'); let scrub=false;
+const seek=e=>{
+  const r=bar.getBoundingClientRect();
+  const p=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));
+  pos=p*(Number.isFinite(audio.duration)?audio.duration:T[cur].d);if(Number.isFinite(audio.duration))audio.currentTime=pos;drawProgress();
+};
+bar.addEventListener('pointerdown',e=>{ scrub=true; bar.setPointerCapture(e.pointerId); seek(e); });
+bar.addEventListener('pointermove',e=>{ if(scrub) seek(e); });
+bar.addEventListener('pointerup',()=>{ scrub=false; });
+bar.addEventListener('pointercancel',()=>{ scrub=false; });
+
+audio.addEventListener('timeupdate',()=>{pos=audio.currentTime||0;if(Number.isFinite(audio.duration)){T[cur].d=audio.duration;$('#td').textContent=fmt(audio.duration);}drawProgress();});
+audio.addEventListener('ended',()=>{if(rep){audio.currentTime=0;audio.play();}else next(1);});
+audio.addEventListener('play',()=>{playing=true;paint(0);});
+audio.addEventListener('pause',()=>{playing=false;paint(0);});
+audio.addEventListener('error',()=>{playing=false;paint(0);toast('Audio unavailable. Try another result.');});
+
+$('#spec').innerHTML=Array.from({length:24},(_,k)=>
+  `<i style="animation-duration:${(.45+(k*37%11)/20).toFixed(2)}s;animation-delay:-${((k*13)%9)/10}s"></i>`).join('');
+
+$('#chips').innerHTML=['Pop','Lo-Fi','Rock','Hip Hop','Classical','Nepali Folk']
+  .map((g,k)=>`<button class="chip rip ${k?'':'on'}" data-chip="${g}">${g}</button>`).join('');
+
+$$('[data-ico]').forEach(el=>{ el.innerHTML=ICON(P[el.dataset.ico]); });
+
+
+async function searchOnline(q){
+ const status=$('#searchStatus'),box=$('#searchResults');status.textContent='Searching…';box.innerHTML='';
+ try{
+  const url='https://archive.org/advancedsearch.php?q='+encodeURIComponent('('+q+') AND mediatype:audio')+'&fl[]=identifier&fl[]=title&fl[]=creator&rows=10&output=json';
+  const response=await fetch(url);if(!response.ok)throw Error();const data=await response.json();
+  const docs=data.response?.docs||[];
+  const found=await Promise.all(docs.map(async d=>{try{
+   const r=await fetch('https://archive.org/metadata/'+encodeURIComponent(d.identifier)+'/files');const m=await r.json();
+   const f=(m.result||m.files||[]).find(x=>/\.(mp3|ogg|m4a|flac|wav)$/i.test(x.name||''));if(!f)return null;
+   return {t:d.title||d.identifier,a:Array.isArray(d.creator)?d.creator[0]:(d.creator||'Internet Archive'),d:180,src:'https://archive.org/download/'+encodeURIComponent(d.identifier)+'/'+f.name.split('/').map(encodeURIComponent).join('/'),c:['#7c5cff','#ff5fa2','#1d2073']};
+  }catch(e){return null;}}));
+  window.onlineResults=found.filter(Boolean);status.textContent=window.onlineResults.length?window.onlineResults.length+' playable results':'No playable results found';
+  box.innerHTML=window.onlineResults.map((t,i)=>`<button class="row glass rip" data-online="${i}"><div class="cov"></div><span class="meta"><b></b><span>Internet Archive</span></span><span class="round">▶</span></button>`).join('');
+  [...box.querySelectorAll('[data-online]')].forEach((b,i)=>b.querySelector('b').textContent=window.onlineResults[i].t);
+ }catch(e){status.textContent='Search failed. Check internet and retry.';}
+}
+$('#musicSearch').addEventListener('submit',e=>{e.preventDefault();let q=$('#searchInput').value.trim();if(q)searchOnline(q);});
+document.addEventListener('click',e=>{let b=e.target.closest('[data-online]');if(!b)return;let t=window.onlineResults?.[+b.dataset.online];if(t){T.push(t);setTrack(T.length-1,true);openNow(true);}});
+$('#localAudio').addEventListener('change',e=>{[...e.target.files].filter(f=>f.type.startsWith('audio/')).forEach(f=>{let t={t:f.name.replace(/\.[^.]+$/,''),a:'On this device',d:180,src:URL.createObjectURL(f),c:['#5fe6ff','#7c5cff','#0d1c4f']};T.push(t);let i=T.length-1;let b=document.createElement('button');b.className='row glass rip';b.innerHTML='<div class="cov"></div><span class="meta"><b></b><span>On this device</span></span><span class="round">▶</span>';b.querySelector('b').textContent=t.t;b.onclick=()=>{setTrack(i,true);openNow(true);};$('#searchResults').appendChild(b);});toast('Audio added from your phone');});
+
+paint(0);
+showView('home');
+</script>
+
+</body></html>

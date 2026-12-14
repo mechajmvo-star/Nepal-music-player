@@ -1,4 +1,11 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+#art.yt-playing{animation:albumSpin 9s linear infinite;border-radius:50%!important;background-size:cover!important;background-position:center!important;box-shadow:0 0 28px rgba(95,230,255,.35),0 0 60px rgba(167,113,255,.22)}
+#art.yt-playing::before,#art.yt-playing::after{opacity:0}
+@keyframes albumSpin{to{transform:rotate(360deg)}}
+.yt-result{display:flex;align-items:center;gap:10px;padding:9px;width:100%;text-align:left;border-radius:14px;background:rgba(255,255,255,.07);margin-top:8px}
+.yt-result img{width:104px;aspect-ratio:16/9;object-fit:cover;border-radius:9px;flex:none}
+.yt-result b{display:block;font-size:12px;line-height:1.35}.yt-result small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+</style></head><body>
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>SoundWave Music Player</title>
 <meta name="claude:search" content="Glass-style music player app mockup with a home feed, explore genres, library and profile tabs, and a now playing screen with swipe to change track, draggable progress, double tap to like, and a small Nepal flag.">
@@ -185,18 +192,21 @@ button.row{color:inherit}
       <div class="chips" id="chips"></div>
       <div class="glass" style="padding:14px;margin-top:14px">
         <h3 style="font-size:16px;margin-bottom:10px">YouTube Music</h3>
+        <p style="color:var(--muted);font-size:11px;margin:0 0 8px">पहिलो पटक YouTube Data API Key राख्नुहोस्। त्यसपछि गीत यहीँ खोजेर छान्न सकिन्छ।</p>
+        <div style="display:flex;gap:8px;margin-bottom:9px"><input id="ytApiKey" type="password" placeholder="YouTube API Key" style="min-width:0;flex:1;padding:10px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.2);color:white;font:inherit"><button id="saveYtKey" class="pill" type="button" style="padding:8px 11px">Save</button></div>
         <form id="ytSearchForm" style="display:flex;gap:8px">
           <input id="ytSearch" type="search" placeholder="गीत वा कलाकार खोज्नुहोस्..." required style="min-width:0;flex:1;padding:12px;border-radius:14px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.2);color:white;font:inherit">
           <button class="pill" type="submit" style="padding:10px 13px">Search</button>
         </form>
-        <p style="color:var(--muted);font-size:11px;margin:8px 0">Search गरेपछि YouTube मा गीत खोल्नुहोस्, त्यसको Share → Copy link गरेर तल paste गर्नुहोस्।</p>
+        <div id="ytResults" style="margin-top:8px"></div>
+        <p style="color:var(--muted);font-size:11px;margin:8px 0">गीत छानेपछि आधिकारिक YouTube भिडियो यहीँ बज्छ।</p>
         <form id="ytPlayForm" style="display:flex;gap:8px">
           <input id="ytUrl" type="url" placeholder="YouTube video link paste गर्नुहोस्" required style="min-width:0;flex:1;padding:12px;border-radius:14px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.2);color:white;font:inherit">
           <button class="pill" type="submit" style="padding:10px 13px">Play</button>
         </form>
         <div id="ytPlayerWrap" hidden style="margin-top:12px">
           <div style="position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000">
-            <iframe id="ytPlayer" title="YouTube video player" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            <div id="ytPlayer" style="position:absolute;inset:0;width:100%;height:100%"></div>
           </div>
           <p style="color:var(--muted);font-size:11px;margin:8px 0 0">भिडियो YouTube को आधिकारिक player मा देखिन्छ।</p>
         </div>
@@ -504,32 +514,45 @@ $('#chips').innerHTML=['Pop','Lo-Fi','Rock','Hip Hop','Classical','Nepali Folk']
 
 $$('[data-ico]').forEach(el=>{ el.innerHTML=ICON(P[el.dataset.ico]); });
 
-// YouTube search opens the official YouTube results page. Playback uses the official embed player.
-$('#ytSearchForm').addEventListener('submit',e=>{
-  e.preventDefault();
-  const q=$('#ytSearch').value.trim();
-  if(q) window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(q),'_blank','noopener');
+// Official YouTube Data API search + official YouTube IFrame player.
+let ytPlayer=null, ytReady=false, pendingVideoId='', currentYtThumb='';
+const ytKeyInput=$('#ytApiKey');
+try{ytKeyInput.value=localStorage.getItem('soundwave_yt_api_key')||'';}catch(_){}
+$('#saveYtKey').addEventListener('click',()=>{
+  const k=ytKeyInput.value.trim();
+  if(!k){$('#ytError').textContent='API Key राख्नुहोस्।';return;}
+  try{localStorage.setItem('soundwave_yt_api_key',k);}catch(_){}
+  $('#ytError').textContent='API Key save भयो। अब गीत खोज्नुहोस्।';
 });
+window.onYouTubeIframeAPIReady=()=>{
+  ytPlayer=new YT.Player('ytPlayer',{width:'100%',height:'100%',videoId:'',playerVars:{playsinline:1,rel:0},events:{
+    onReady:()=>{ytReady=true;if(pendingVideoId) playYtVideo(pendingVideoId,currentYtThumb);},
+    onStateChange:e=>{const a=$('#art');if(e.data===YT.PlayerState.PLAYING){a.classList.add('yt-playing');if(currentYtThumb)a.style.backgroundImage=`url("${currentYtThumb}")`;}else if(e.data===YT.PlayerState.PAUSED||e.data===YT.PlayerState.ENDED||e.data===YT.PlayerState.CUED){a.classList.remove('yt-playing');}}
+  }});
+};
+const ytScript=document.createElement('script');ytScript.src='https://www.youtube.com/iframe_api';document.head.appendChild(ytScript);
+function playYtVideo(id,thumb){
+  pendingVideoId=id;currentYtThumb=thumb||`https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+  $('#ytPlayerWrap').hidden=false;$('#ytError').textContent='';
+  const art=$('#art');art.style.backgroundImage=`url("${currentYtThumb}")`;art.classList.remove('yt-playing');
+  if(ytReady&&ytPlayer){ytPlayer.loadVideoById(id);}
+  else $('#ytError').textContent='YouTube Player load हुँदैछ, एकछिन पर्खनुहोस्।';
+}
+$('#ytSearchForm').addEventListener('submit',async e=>{
+  e.preventDefault();const q=$('#ytSearch').value.trim();const key=ytKeyInput.value.trim()||(()=>{try{return localStorage.getItem('soundwave_yt_api_key')||''}catch(_){return ''}})();
+  if(!key){$('#ytError').textContent='पहिले YouTube API Key राखेर Save गर्नुहोस्।';return;}
+  const out=$('#ytResults');out.innerHTML='<p style="color:var(--muted);font-size:12px">गीत खोजिँदैछ...</p>';$('#ytError').textContent='';
+  try{const url='https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoCategoryId=10&maxResults=10&q='+encodeURIComponent(q)+'&key='+encodeURIComponent(key);
+    const res=await fetch(url);const data=await res.json();if(!res.ok)throw new Error(data.error?.message||'Search हुन सकेन।');
+    if(!data.items?.length){out.innerHTML='<p style="color:var(--muted);font-size:12px">गीत भेटिएन। अर्को नामले खोज्नुहोस्।</p>';return;}
+    out.innerHTML=data.items.map(v=>{const id=v.id.videoId;const sn=v.snippet;const th=sn.thumbnails?.medium?.url||sn.thumbnails?.default?.url||'';return `<button type="button" class="yt-result" data-ytid="${id}" data-thumb="${th.replace(/"/g,'&quot;')}"><img src="${th}" alt=""><span><b>${(sn.title||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}</b><small>${(sn.channelTitle||'YouTube').replace(/[&<>]/g,'')}</small></span></button>`}).join('');
+  }catch(err){out.innerHTML='';$('#ytError').textContent='Search error: '+err.message+' (API Key र YouTube Data API enable भएको जाँच्नुहोस्।)';}
+});
+$('#ytResults').addEventListener('click',e=>{const b=e.target.closest('[data-ytid]');if(b)playYtVideo(b.dataset.ytid,b.dataset.thumb);});
 $('#ytPlayForm').addEventListener('submit',e=>{
-  e.preventDefault();
-  const raw=$('#ytUrl').value.trim();
-  let id='';
-  try{
-    const u=new URL(raw);
-    if(u.hostname==='youtu.be') id=u.pathname.slice(1).split('/')[0];
-    else if(u.hostname.endsWith('youtube.com')){
-      if(u.pathname==='/watch') id=u.searchParams.get('v')||'';
-      else if(u.pathname.startsWith('/embed/')) id=u.pathname.split('/')[2]||'';
-      else if(u.pathname.startsWith('/shorts/')) id=u.pathname.split('/')[2]||'';
-    }
-  }catch(_){ }
-  if(!/^[A-Za-z0-9_-]{11}$/.test(id)){
-    $('#ytError').textContent='सही YouTube video link राख्नुहोस्।';
-    return;
-  }
-  $('#ytError').textContent='';
-  $('#ytPlayer').src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0';
-  $('#ytPlayerWrap').hidden=false;
+  e.preventDefault();const raw=$('#ytUrl').value.trim();let id='';
+  try{const u=new URL(raw);if(u.hostname==='youtu.be')id=u.pathname.slice(1).split('/')[0];else if(u.hostname.endsWith('youtube.com')){if(u.pathname==='/watch')id=u.searchParams.get('v')||'';else if(u.pathname.startsWith('/embed/'))id=u.pathname.split('/')[2]||'';else if(u.pathname.startsWith('/shorts/'))id=u.pathname.split('/')[2]||'';}}catch(_){}
+  if(!/^[A-Za-z0-9_-]{11}$/.test(id)){$('#ytError').textContent='सही YouTube video link राख्नुहोस्।';return;}playYtVideo(id,`https://i.ytimg.com/vi/${id}/hqdefault.jpg`);
 });
 
 paint(0);

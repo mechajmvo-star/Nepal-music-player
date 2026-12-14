@@ -1,11 +1,4 @@
-<!doctype html><html><head><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="SoundWave Music Player - Listen to your favorite music online and offline.">
-<meta name="application-name" content="SoundWave">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="SoundWave">
-<meta name="theme-color" content="#10101c"><link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#10101c"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>SoundWave Music Player</title>
 <meta name="claude:search" content="Glass-style music player app mockup with a home feed, explore genres, library and profile tabs, and a now playing screen with swipe to change track, draggable progress, double tap to like, and a small Nepal flag.">
@@ -190,6 +183,25 @@ button.row{color:inherit}
         <button class="ibtn glass rip" data-act="toast" data-msg="Search is on the way" aria-label="Search"><span class="ico" data-ico="search"></span></button>
       </div>
       <div class="chips" id="chips"></div>
+      <div class="glass" style="padding:14px;margin-top:14px">
+        <h3 style="font-size:16px;margin-bottom:10px">YouTube Music</h3>
+        <form id="ytSearchForm" style="display:flex;gap:8px">
+          <input id="ytSearch" type="search" placeholder="गीत वा कलाकार खोज्नुहोस्..." required style="min-width:0;flex:1;padding:12px;border-radius:14px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.2);color:white;font:inherit">
+          <button class="pill" type="submit" style="padding:10px 13px">Search</button>
+        </form>
+        <p style="color:var(--muted);font-size:11px;margin:8px 0">Search गरेपछि YouTube मा गीत खोल्नुहोस्, त्यसको Share → Copy link गरेर तल paste गर्नुहोस्।</p>
+        <form id="ytPlayForm" style="display:flex;gap:8px">
+          <input id="ytUrl" type="url" placeholder="YouTube video link paste गर्नुहोस्" required style="min-width:0;flex:1;padding:12px;border-radius:14px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.2);color:white;font:inherit">
+          <button class="pill" type="submit" style="padding:10px 13px">Play</button>
+        </form>
+        <div id="ytPlayerWrap" hidden style="margin-top:12px">
+          <div style="position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000">
+            <iframe id="ytPlayer" title="YouTube video player" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          </div>
+          <p style="color:var(--muted);font-size:11px;margin:8px 0 0">भिडियो YouTube को आधिकारिक player मा देखिन्छ।</p>
+        </div>
+        <p id="ytError" role="status" style="color:#ffb3c1;font-size:12px;margin:8px 0 0"></p>
+      </div>
       <div class="sec"><h3>Trending Now</h3><span class="link">Top 10</span></div>
       <div class="list" id="trend"></div>
       <div class="sec"><h3>Made for you</h3><span class="link">Fresh</span></div>
@@ -491,6 +503,34 @@ $('#chips').innerHTML=['Pop','Lo-Fi','Rock','Hip Hop','Classical','Nepali Folk']
   .map((g,k)=>`<button class="chip rip ${k?'':'on'}" data-chip="${g}">${g}</button>`).join('');
 
 $$('[data-ico]').forEach(el=>{ el.innerHTML=ICON(P[el.dataset.ico]); });
+
+// YouTube search opens the official YouTube results page. Playback uses the official embed player.
+$('#ytSearchForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const q=$('#ytSearch').value.trim();
+  if(q) window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(q),'_blank','noopener');
+});
+$('#ytPlayForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const raw=$('#ytUrl').value.trim();
+  let id='';
+  try{
+    const u=new URL(raw);
+    if(u.hostname==='youtu.be') id=u.pathname.slice(1).split('/')[0];
+    else if(u.hostname.endsWith('youtube.com')){
+      if(u.pathname==='/watch') id=u.searchParams.get('v')||'';
+      else if(u.pathname.startsWith('/embed/')) id=u.pathname.split('/')[2]||'';
+      else if(u.pathname.startsWith('/shorts/')) id=u.pathname.split('/')[2]||'';
+    }
+  }catch(_){ }
+  if(!/^[A-Za-z0-9_-]{11}$/.test(id)){
+    $('#ytError').textContent='सही YouTube video link राख्नुहोस्।';
+    return;
+  }
+  $('#ytError').textContent='';
+  $('#ytPlayer').src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0';
+  $('#ytPlayerWrap').hidden=false;
+});
 
 paint(0);
 showView('home');
